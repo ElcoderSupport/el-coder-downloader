@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Support — El_Coder Downloader</title>
+  <meta
+    name="description"
+    content="Direct official support channels for El_Coder Downloader on Telegram and Gmail."
+  />
+  <meta name="theme-color" content="#F8FAFC" />
+  <link rel="icon" type="image/x-icon" href="assets/app.ico" />
+
+  <!-- Pre-paint theme (Light default) & browser-language detection synced with index.html -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qTheme = (params.get("theme") || "").toLowerCase();
+        var savedTheme = localStorage.getItem("el_coder_theme");
+        var theme =
+          qTheme === "dark" || qTheme === "light"
+            ? qTheme
+            : savedTheme === "dark" || savedTheme === "light"
+              ? savedTheme
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#090B0E" : "#F8FAFC");
+
+        var qLang = (params.get("lang") || "").toLowerCase();
+        var savedLang = localStorage.getItem("el_coder_lang");
+        var lang = "";
+        if (qLang === "ar" || qLang === "en") {
+          lang = qLang;
+        } else if (savedLang === "ar" || savedLang === "en") {
+          lang = savedLang;
+        } else {
+          var langs = Array.isArray(navigator.languages) && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || ""];
+          var isAr = langs.some(function (l) {
+            return typeof l === "string" && l.toLowerCase().indexOf("ar") === 0;
+          });
+          lang = isAr ? "ar" : "en";
+        }
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Glass Navbar with Back to Home -->
+  <header id="site-navbar" class="navbar">
+    <div class="container navbar-inner" data-lang-animate>
+      <a href="index.html" class="brand" aria-label="El_Coder Downloader Home">
+        <span class="brand-icon-wrap">
+          <img
+            src="assets/app.ico"
+            alt="El_Coder icon"
+            class="brand-icon-img"
+            data-brand-icon
+            width="32"
+            height="32"
+          />
+          <span class="brand-icon-fallback" hidden>EL_C</span>
+        </span>
+        <span class="brand-wordmark">EL<span class="underscore">_</span>CODER</span>
+        <span class="brand-tag" data-i18n="nav.tag">Downloader</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="back-home-link">
+          <span class="dir-arrow mono" aria-hidden="true">&larr;</span>
+          <span data-i18n="nav.backHome">Back to Home</span>
+        </a>
+
+        <button
+          type="button"
+          class="lang-toggle-btn"
+          aria-label="Switch language"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6" />
+            <path d="m4 14 6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="m22 22-5-10-5 10" />
+            <path d="M14 18h6" />
+          </svg>
+          <span class="lang-opt-ar">العربية</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt-en is-current">EN</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-toggle-btn"
+          aria-label="Switch to dark theme"
+          aria-pressed="true"
+        >
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main data-lang-animate>
+    <section class="support-section">
+      <div class="container">
+        <div class="support-header reveal">
+          <p class="section-eyebrow" data-i18n="support.eyebrow">SUPPORT</p>
+          <h1 class="section-title" data-i18n="support.title">Contact &amp; Support</h1>
+          <p class="section-subtitle" data-i18n="support.subtitle">
+            Direct official channels for fast assistance and technical reports.
+          </p>
+        </div>
+
+        <div class="support-grid">
+          <!-- Telegram Direct Support Card -->
+          <article class="support-card reveal" style="--reveal-delay: 0ms;">
+            <div class="support-card-top">
+              <span class="support-channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </span>
+              <span id="support-telegram-handle" class="support-value-pill">@Drmino02</span>
+            </div>
+
+            <div>
+              <h2 class="support-card-title" data-i18n="support.telegramTitle">Telegram</h2>
+              <p class="support-card-desc" data-i18n="support.telegramNote">
+                Fast direct support for quick help and troubleshooting.
+              </p>
+            </div>
+
+            <div class="support-actions">
+              <a
+                id="support-telegram-link"
+                href="https://t.me/Drmino02"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-full"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+                <span data-i18n="support.telegramBtn">Message on Telegram</span>
+              </a>
+
+              <button type="button" id="copy-telegram-btn" class="btn btn-secondary btn-full">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="support.copyHandle">Copy Handle</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Gmail Support Card -->
+          <article class="support-card reveal" style="--reveal-delay: 80ms;">
+            <div class="support-card-top">
+              <span class="support-channel-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <span id="support-gmail-address" class="support-value-pill">elcoder.support@gmail.com</span>
+            </div>
+
+            <div>
+              <h2 class="support-card-title" data-i18n="support.gmailTitle">Gmail</h2>
+              <p class="support-card-desc" data-i18n="support.gmailNote">
+                Best for detailed technical reports and inquiries.
+              </p>
+            </div>
+
+            <div class="support-actions">
+              <a
+                id="support-gmail-link"
+                href="mailto:elcoder.support@gmail.com"
+                class="btn btn-primary btn-full"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span data-i18n="support.gmailBtn">Email via Gmail</span>
+              </a>
+
+              <button type="button" id="copy-gmail-btn" class="btn btn-secondary btn-full">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="support.copyEmail">Copy Email</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact Help Tip Card -->
+        <div class="support-tip-card reveal" style="--reveal-delay: 140ms;">
+          <span class="support-tip-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="support-tip-title" data-i18n="support.tipTitle">Before reaching out</h2>
+            <p class="support-tip-text" data-i18n="support.tipText">
+              Include your OS (Windows or Android), app version, and a brief note on the issue so we can help faster.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Single-Row Footer -->
+  <footer class="footer">
+    <div class="container footer-inner" data-lang-animate>
+      <div class="footer-brand">
+        <span class="brand-icon-wrap brand-icon-wrap--sm">
+          <img
+            src="assets/app.ico"
+            alt="El_Coder icon"
+            class="brand-icon-img"
+            data-brand-icon
+            width="28"
+            height="28"
+          />
+          <span class="brand-icon-fallback" hidden>EL_C</span>
+        </span>
+        <span class="brand-wordmark" style="font-size:14px;">EL<span class="underscore">_</span>CODER</span>
+        <span class="footer-copy" data-i18n="footer.copyright">© 2026 El_Coder Downloader</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html" class="footer-link" data-i18n="footer.home">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Monochrome Copy Confirmation Toast -->
+  <div id="copy-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="copy-toast-text"></span>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/support.js"></script>
+</body>
+</html>

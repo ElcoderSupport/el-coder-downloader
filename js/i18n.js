@@ -1,0 +1,531 @@
+/**
+ * El_Coder Downloader — Concise Bilingual Dictionary (English LTR & Arabic RTL)
+ * - Short, high-impact scannable copy (zero fluff)
+ * - Zero visible GitHub branding anywhere
+ * - Selective <mark class="key-highlight"> markup strictly on key user-trust phrases
+ */
+window.EL_CODER_I18N = Object.freeze({
+  en: {
+    meta: {
+      title: "El_Coder Downloader — Fast Media Downloading & Format Conversion",
+      description:
+        "Fast video & playlist downloads with local 11-format conversion on Windows & Android.",
+      supportTitle: "Contact & Support — El_Coder Downloader",
+      supportDescription:
+        "Direct official support channels for El_Coder Downloader on Telegram and Gmail.",
+    },
+    nav: {
+      tag: "Downloader",
+      features: "Features",
+      interface: "Interface",
+      download: "Download",
+      faq: "FAQ",
+      support: "Support",
+      cta: "Download",
+      backHome: "Back to Home",
+      menuLabel: "Toggle navigation menu",
+      langSwitchAria: "Switch language to Arabic",
+      themeToLight: "Switch to light theme",
+      themeToDark: "Switch to dark theme",
+    },
+    hero: {
+      eyebrow: "Latest Official Release",
+      whatsNew: "What's New",
+      headlineLine1: "Fast Media Downloading &",
+      headlineLine2: "Format Conversion. Zero Clutter.",
+      subheadline:
+        "Fast video & playlist downloads with local 11-format conversion on Windows & Android.",
+      ctaWindows: "Download for Windows (.exe)",
+      ctaAndroid: "Download for Android (.apk)",
+      switchToAndroid: "Also available for Android",
+      switchToWindows: "Also available for Windows",
+      windowsReq: "Windows 10/11",
+      androidReq: "Android 8.0+",
+      desktopFrameAlt: "El_Coder Downloader Windows desktop main interface",
+      mobileFrameAlt: "El_Coder Downloader Android format and quality selector",
+      fallbackMissing: "Preview image unavailable",
+    },
+    specs: {
+      s1Title: "Exact Resolutions",
+      s1Desc: "144p to 4K with file sizes before download",
+      s2Title: "11 Built-in Formats",
+      s2Desc: "MP4, MKV, AVI, MOV, WEBM, MP3, M4A, WAV, AAC, FLAC, OGG",
+      s3Title: "Full Playlist Support",
+      s3Desc: "Queue and download full playlists in one pass",
+      s4Title: "Local & Clean",
+      s4Desc: "Runs natively on your device — zero ads",
+    },
+    showcase: {
+      eyebrow: "INTERFACE",
+      title: "Clean workflow on desktop and mobile.",
+      subtitle: "Preview the native Windows and Android screens below.",
+      platformWindows: "Windows Desktop",
+      platformAndroid: "Android App",
+      tabs: {
+        windows: [
+          {
+            id: "main",
+            label: "Downloader",
+            src: "assets/desktop-main.jpg",
+            alt: "El_Coder Windows Downloader main URL screen",
+            caption: "Paste any video or playlist link for instant metadata.",
+          },
+          {
+            id: "qualities",
+            label: "Format & Quality",
+            src: "assets/desktop-qualities.jpg",
+            alt: "El_Coder Windows Format and Quality picker",
+            caption: "Pick exact resolutions with upfront file sizes in MB.",
+          },
+          {
+            id: "queue",
+            label: "Live Queue",
+            src: "assets/desktop-queue.jpg",
+            alt: "El_Coder Windows live download queue",
+            caption: "Monitor progress, transfer speed, and ETA in real time.",
+          },
+          {
+            id: "converter",
+            label: "Format Converter",
+            src: "assets/desktop-converter.jpg",
+            alt: "El_Coder Windows offline format converter",
+            caption: "Drop local files to convert offline across 11 formats.",
+          },
+        ],
+        android: [
+          {
+            id: "qualities",
+            label: "Format & Quality",
+            src: "assets/mobile-qualities.jpg",
+            alt: "El_Coder Android format and quality selector",
+            caption: "Select exact video or audio quality with clear file sizes.",
+          },
+          {
+            id: "queue",
+            label: "Live Queue",
+            src: "assets/mobile-queue.jpg",
+            alt: "El_Coder Android live download queue",
+            caption: "Track background transfers, live speed, and download history.",
+          },
+          {
+            id: "converter",
+            label: "Converter",
+            src: "assets/mobile-converter.jpg",
+            alt: "El_Coder Android local media converter",
+            caption: "Convert files from your App Library or phone storage offline.",
+          },
+        ],
+      },
+    },
+    features: {
+      eyebrow: "CAPABILITIES",
+      title: "Engineered for precision control.",
+      c1Eyebrow: "STREAM SELECTION",
+      c1Title: "Exact Quality & Size Preview",
+      c1Desc: "See every available resolution with its exact MB size upfront.",
+      c2Title: "High-Speed Live Queue",
+      c2Desc: "Multi-stream downloads with live speed, ETA, and background transfers.",
+      c2Active: "ACTIVE",
+      c2Meta: "Multi-stream",
+      c3Title: "Playlist Batch Downloading",
+      c3Desc: "Fetch full playlists and queue multiple items in one click.",
+      c3Track1: "01. Intro_Lecture",
+      c3Track2: "02. Core_Architecture",
+      c3Track3: "03. Live_Demo",
+      c4Eyebrow: "LOCAL TRANSCODING",
+      c4Title: "Built-in Format Converter",
+      c4Desc: "Convert video and audio offline across 11 formats with zero uploads.",
+      c5Title: "History & Excel Export",
+      c5Desc: "Track downloaded totals locally and export history to .xlsx anytime.",
+      c5Total: "Total Downloaded:",
+      c5Files: "14 files",
+      c5Export: "Export (.xlsx)",
+      c6Title: "Bilingual AR / EN & Themes",
+      c6Desc: "Native Arabic (RTL) and English (LTR) with Light and Dark modes.",
+      c6SampleArabic: "محمّل الفيديوهات",
+    },
+    download: {
+      eyebrow: "DOWNLOAD",
+      title: "Get El_Coder Downloader.",
+      subtitle: "Choose your platform to download the latest official build.",
+      recommendedBadge: "Detected OS",
+      windowsTitle: "Windows Desktop",
+      windowsSub: "Windows 10 / 11 (64-bit)",
+      windowsType: "64-bit Installer",
+      windowsCta: "Download .exe",
+      windowsSmartAppNote:
+        "Windows 11 Note: Turn off Smart App Control in Windows Security for the app to run.",
+      windowsSmartAppLink: "How to disable ↓",
+      androidTitle: "Android App",
+      androidSub: "Android 8.0+ (APK)",
+      androidType: "Universal APK",
+      androidCta: "Download .apk",
+      releaseNotes: "View release notes",
+      retryText: "Direct download link is temporarily unavailable.",
+      retryBtn: "Check again",
+      retryChecking: "Checking...",
+      retrySupport: "Contact Support",
+      authTitle: "Official Source Only",
+      authHtml:
+        'The genuine app is available <mark class="key-highlight">exclusively on this official website</mark> and nowhere else. Avoid third-party copies to keep your device safe.',
+      footerNote: "Download links stay automatically updated to the latest official build.",
+    },
+    faq: {
+      eyebrow: "FAQ",
+      title: "Frequently Asked Questions",
+      subtitle: "Quick answers on safety, installation, privacy, and updates.",
+      items: [
+        {
+          q: "Is the app safe? Why might Windows SmartScreen appear?",
+          aHtml:
+            'The app is <mark class="key-highlight">completely clean with zero ads or malware</mark>, and you can scan the installer on VirusTotal before running it. SmartScreen appears only because independent apps lack a paid enterprise certificate; click <mark class="key-highlight">"More info" then "Run anyway"</mark>.',
+        },
+        {
+          q: "Why might Windows 11 block the app? How do I disable Smart App Control?",
+          aHtml:
+            'Some Windows 11 PCs block independent apps by default. To run the app, <mark class="key-highlight">turn off Smart App Control</mark> via: <mark class="key-highlight">Settings → Privacy &amp; security → Windows Security → App &amp; browser control → Smart App Control settings → Off</mark>.',
+        },
+        {
+          q: "How do I install the Android APK?",
+          aHtml:
+            'Download the <code>.apk</code> file, open it from Downloads, and allow "Install unknown apps" for your browser when prompted. Works on Android 8.0+ and <mark class="key-highlight">requires no root</mark>.',
+        },
+        {
+          q: "Does the Format Converter work offline?",
+          aHtml:
+            'Yes. Conversion runs 100% locally on your device <mark class="key-highlight">without uploading your files to any external server</mark>, supporting 11 video and audio formats.',
+        },
+        {
+          q: "How do I ensure I always get the latest version?",
+          aHtml:
+            '<mark class="key-highlight">Updates arrive inside the app automatically</mark> whenever a new version ships, and <mark class="key-highlight">download links on this website update automatically</mark> to the latest official build.',
+        },
+        {
+          q: "Where are my downloaded files and history stored?",
+          aHtml:
+            'Your files and history stay locally on your device, with options to <mark class="key-highlight">export history to Excel (.xlsx) or delete it permanently anytime</mark>.',
+        },
+        {
+          q: "Does the app contain ads?",
+          aHtml:
+            'No. The experience is <mark class="key-highlight">completely free of ads and pop-ups</mark>, showing exact resolutions and file sizes before you download.',
+        },
+        {
+          q: "What if a link fails to download?",
+          aHtml:
+            'We update the engine regularly for platform changes. Make sure you are on the latest version or reach out via the <a href="support.html" class="faq-inline-link"><mark class="key-highlight">Contact &amp; Support page</mark></a>.',
+        },
+      ],
+    },
+    footer: {
+      copyright: "© 2026 El_Coder Downloader",
+      support: "Contact / Support",
+      home: "Home",
+    },
+    changelog: {
+      eyebrow: "RELEASE NOTES",
+      title: "What's New",
+      close: "Close release notes",
+      sourceOfficial: "Official Release Notes",
+      needHelp: "Contact / Support",
+      tabWindows: "Windows",
+      tabAndroid: "Android",
+      fallbackHighlights: {
+        windows: [
+          "Exact resolution picker (144p to 4K) with upfront MB file sizes.",
+          "Multi-stream live download queue with speed and ETA telemetry.",
+          "Offline Format Converter supporting 11 video and audio formats.",
+          "Local download history with one-click Excel (.xlsx) export.",
+          "Bilingual Arabic (RTL) & English (LTR) with Light and Dark themes.",
+        ],
+        android: [
+          "Native Android 8.0+ app matching the desktop workflow.",
+          "Clear MP4 and audio quality tiles with exact file sizes upfront.",
+          "Live background queue with speed, ETA, and active count badge.",
+          "Offline converter for files in your App Library or phone storage.",
+          "Arabic (RTL) & English (LTR) switcher and .xlsx history export.",
+        ],
+      },
+    },
+    support: {
+      eyebrow: "SUPPORT",
+      title: "Contact & Support",
+      subtitle: "Direct official channels for fast assistance and technical reports.",
+      telegramTitle: "Telegram",
+      telegramNote: "Fast direct support for quick help and troubleshooting.",
+      telegramBtn: "Message on Telegram",
+      copyHandle: "Copy Handle",
+      gmailTitle: "Gmail",
+      gmailNote: "Best for detailed technical reports and inquiries.",
+      gmailBtn: "Email via Gmail",
+      copyEmail: "Copy Email",
+      tipTitle: "Before reaching out",
+      tipText:
+        "Include your OS (Windows or Android), app version, and a brief note on the issue so we can help faster.",
+      copiedHandle: "Copied handle:",
+      copiedEmail: "Copied email:",
+    },
+  },
+
+  ar: {
+    meta: {
+      title: "El_Coder Downloader — تحميل الوسائط وتحويل الصيغ بسرعة فائقة",
+      description:
+        "تحميل سريع للفيديو وقوائم التشغيل، وتحويل محلي لـ 11 صيغة على ويندوز وأندرويد.",
+      supportTitle: "التواصل والدعم — El_Coder Downloader",
+      supportDescription:
+        "قنوات التواصل والدعم الرسمية لتطبيق El_Coder Downloader عبر تليجرام والبريد الإلكتروني.",
+    },
+    nav: {
+      tag: "Downloader",
+      features: "المميزات",
+      interface: "الواجهة",
+      download: "التحميل",
+      faq: "الأسئلة الشائعة",
+      support: "الدعم",
+      cta: "تحميل",
+      backHome: "العودة للرئيسية",
+      menuLabel: "فتح قائمة التنقل",
+      langSwitchAria: "التبديل إلى اللغة الإنجليزية",
+      themeToLight: "التبديل إلى الوضع الفاتح",
+      themeToDark: "التبديل إلى الوضع الداكن",
+    },
+    hero: {
+      eyebrow: "أحدث إصدار رسمي",
+      whatsNew: "ما الجديد",
+      headlineLine1: "تحميل الوسائط وتحويل الصيغ",
+      headlineLine2: "بسرعة فائقة. بدون فوضى.",
+      subheadline:
+        "تحميل سريع للفيديو وقوائم التشغيل، وتحويل محلي لـ 11 صيغة على ويندوز وأندرويد.",
+      ctaWindows: "تحميل لنظام ويندوز \u2066(.exe)\u2069",
+      ctaAndroid: "تحميل لنظام أندرويد \u2066(.apk)\u2069",
+      switchToAndroid: "متوفر أيضًا لنظام أندرويد",
+      switchToWindows: "متوفر أيضًا لنظام ويندوز",
+      windowsReq: "ويندوز \u206610/11\u2069",
+      androidReq: "أندرويد \u20668.0+\u2069",
+      desktopFrameAlt: "الواجهة الرئيسية لتطبيق El_Coder Downloader على ويندوز",
+      mobileFrameAlt: "واجهة اختيار الصيغة والدقة لتطبيق El_Coder Downloader على أندرويد",
+      fallbackMissing: "صورة المعاينة غير متوفرة حاليًا",
+    },
+    specs: {
+      s1Title: "دقات دقيقة وواضحة",
+      s1Desc: "من \u2066144p\u2069 حتى \u20664K\u2069 مع عرض حجم الملف مسبقًا",
+      s2Title: "11 صيغة مدمجة",
+      s2Desc: "MP4, MKV, AVI, MOV, WEBM, MP3, M4A, WAV, AAC, FLAC, OGG",
+      s3Title: "دعم قوائم التشغيل",
+      s3Desc: "إضافة وتحميل قوائم التشغيل الكاملة بسهولة",
+      s4Title: "محلي ونظيف",
+      s4Desc: "يعمل مباشرة على جهازك — بدون إعلانات",
+    },
+    showcase: {
+      eyebrow: "الواجهة",
+      title: "تصميم واضح على الكمبيوتر والهاتف.",
+      subtitle: "استعرض شاشات ويندوز وأندرويد أدناه.",
+      platformWindows: "تطبيق ويندوز",
+      platformAndroid: "تطبيق أندرويد",
+      tabs: {
+        windows: [
+          {
+            id: "main",
+            label: "التحميل",
+            src: "assets/desktop-main.jpg",
+            alt: "شاشة إدخال الرابط في تطبيق ويندوز",
+            caption: "الصق رابط الفيديو أو القائمة لجلب البيانات فورًا.",
+          },
+          {
+            id: "qualities",
+            label: "الصيغة والجودة",
+            src: "assets/desktop-qualities.jpg",
+            alt: "شاشة اختيار الصيغة والجودة على ويندوز",
+            caption: "اختر الدقة المناسبة مع عرض الحجم الدقيق مسبقًا.",
+          },
+          {
+            id: "queue",
+            label: "قائمة الانتظار",
+            src: "assets/desktop-queue.jpg",
+            alt: "قائمة الانتظار المباشرة على ويندوز",
+            caption: "تابع التقدم وسرعة التحميل والوقت المتبقي لحظيًا.",
+          },
+          {
+            id: "converter",
+            label: "محوّل الصيغ",
+            src: "assets/desktop-converter.jpg",
+            alt: "محوّل الصيغ المحلي على ويندوز",
+            caption: "اسحب أي ملف لتحويله محليًا عبر 11 صيغة.",
+          },
+        ],
+        android: [
+          {
+            id: "qualities",
+            label: "الصيغة والجودة",
+            src: "assets/mobile-qualities.jpg",
+            alt: "شاشة اختيار الجودة على أندرويد",
+            caption: "اختر دقة الفيديو أو الصوت مع عرض الحجم بوضوح.",
+          },
+          {
+            id: "queue",
+            label: "قائمة الانتظار",
+            src: "assets/mobile-queue.jpg",
+            alt: "قائمة الانتظار على أندرويد",
+            caption: "تابع التحميلات بالخلفية والسرعة وسجل الملفات.",
+          },
+          {
+            id: "converter",
+            label: "المحوّل",
+            src: "assets/mobile-converter.jpg",
+            alt: "محوّل الصيغ المحلي على أندرويد",
+            caption: "حوّل ملفاتك من مكتبة التطبيق أو الهاتف بدون إنترنت.",
+          },
+        ],
+      },
+    },
+    features: {
+      eyebrow: "الإمكانيات",
+      title: "تحكم دقيق بدون تعقيد.",
+      c1Eyebrow: "اختيار الجودة",
+      c1Title: "معاينة الدقة وحجم الملف",
+      c1Desc: "تعرض كل دقة متاحة حجمها الدقيق بالميجابايت قبل التحميل.",
+      c2Title: "قائمة انتظار سريعة",
+      c2Desc: "تحميل متعدد التدفقات مع السرعة اللحظية والوقت المتبقي.",
+      c2Active: "نشط",
+      c2Meta: "متعدد التدفقات",
+      c3Title: "تحميل قوائم التشغيل",
+      c3Desc: "اجلب قوائم التشغيل الكاملة وأضف عناصرها بضغطة واحدة.",
+      c3Track1: "01. المقدمة_التقنية",
+      c3Track2: "02. البنية_الأساسية",
+      c3Track3: "03. تطبيق_عملي",
+      c4Eyebrow: "تحويل محلي",
+      c4Title: "محوّل صيغ مدمج",
+      c4Desc: "حوّل الفيديو والصوت محليًا عبر 11 صيغة دون رفع ملفاتك.",
+      c5Title: "السجل والتصدير إلى Excel",
+      c5Desc: "تتبّع إجمالي التحميل محليًا وصدّر السجل إلى \u2066.xlsx\u2069 بسهولة.",
+      c5Total: "إجمالي التحميل:",
+      c5Files: "14 ملفًا",
+      c5Export: "تصدير \u2066(.xlsx)\u2069",
+      c6Title: "ثنائي اللغة AR / EN ومظهر مزدوج",
+      c6Desc: "واجهة عربية (RTL) وإنجليزية (LTR) بمظهر فاتح وداكن.",
+      c6SampleArabic: "محمّل الفيديوهات",
+    },
+    download: {
+      eyebrow: "التحميل",
+      title: "احصل على El_Coder Downloader.",
+      subtitle: "اختر نظام جهازك لتحميل أحدث إصدار رسمي.",
+      recommendedBadge: "نظام جهازك",
+      windowsTitle: "تطبيق ويندوز",
+      windowsSub: "ويندوز \u206610/11\u2069 (64-بت)",
+      windowsType: "مثبّت 64-بت",
+      windowsCta: "تحميل \u2066.exe\u2069",
+      windowsSmartAppNote:
+        "ملاحظة لـ \u2066Windows 11\u2069: لكي يعمل البرنامج، أوقف ميزة \u2066Smart App Control\u2069 في إعدادات أمان ويندوز.",
+      windowsSmartAppLink: "طريقة الإيقاف ↓",
+      androidTitle: "تطبيق أندرويد",
+      androidSub: "أندرويد \u20668.0+\u2069 (APK)",
+      androidType: "حزمة APK شاملة",
+      androidCta: "تحميل \u2066.apk\u2069",
+      releaseNotes: "ملاحظات الإصدار",
+      retryText: "تعذّر جلب رابط التحميل المباشر مؤقتًا.",
+      retryBtn: "إعادة المحاولة",
+      retryChecking: "جارٍ التحقق...",
+      retrySupport: "التواصل والدعم",
+      authTitle: "المصدر الرسمي الوحيد",
+      authHtml:
+        'النسخة الأصلية متاحة <mark class="key-highlight">حصرياً عبر هذا الموقع الرسمي فقط</mark> وليست منشورة على أي موقع أو متجر آخر. تجنّب تحميل أي نسخ خارجية حفاظاً على أمان جهازك.',
+      footerNote: "روابط التحميل محدّثة تلقائياً لأحدث إصدار رسمي.",
+    },
+    faq: {
+      eyebrow: "الأسئلة الشائعة",
+      title: "الأسئلة الشائعة",
+      subtitle: "إجابات مختصرة وواضحة حول الأمان، التثبيت، والخصوصية.",
+      items: [
+        {
+          q: "هل التطبيق آمن؟ ولماذا قد يظهر تنبيه Windows SmartScreen؟",
+          aHtml:
+            'التطبيق <mark class="key-highlight">نظيف تماماً وخالٍ من الإعلانات أو البرمجيات الخبيثة</mark>، ويمكنك فحص ملفه عبر VirusTotal قبل التشغيل. يظهر تنبيه SmartScreen فقط لعدم وجود شهادة توقيع مؤسسية مدفوعة؛ اضغط <mark class="key-highlight">"مزيد من المعلومات" ثم "التشغيل على أي حال"</mark>.',
+        },
+        {
+          q: "لماذا قد يمنع \u2066Windows 11\u2069 تشغيل البرنامج؟ وكيف أوقف \u2066Smart App Control\u2069؟",
+          aHtml:
+            'بعض أجهزة \u2066Windows 11\u2069 تمنع التطبيقات المستقلة تلقائياً. لتشغيل البرنامج، ستحتاج إلى <mark class="key-highlight">إيقاف ميزة \u2066Smart App Control\u2069</mark> من: <mark class="key-highlight">الإعدادات ← الخصوصية والأمان ← أمن Windows ← التحكم في التطبيقات والمستعرض ← إعدادات التحكم الذكي بالتطبيقات ← إيقاف التشغيل</mark>.',
+        },
+        {
+          q: "كيف أثبّت ملف APK على أندرويد؟",
+          aHtml:
+            'حمّل ملف <code>.apk</code> وافتحه من التنزيلات، ثم فعّل "التثبيت من مصادر غير معروفة" للمتصفح عند الطلب. يعمل على \u2066Android 8.0\u2069 فأحدث و<mark class="key-highlight">لا يتطلب روت</mark>.',
+        },
+        {
+          q: "هل يعمل محوّل الصيغ بدون إنترنت؟",
+          aHtml:
+            'نعم، التحويل يتم محلياً بالكامل على جهازك <mark class="key-highlight">دون رفع ملفاتك إلى أي خادم خارجي</mark>، مع دعم 11 صيغة فيديو وصوت.',
+        },
+        {
+          q: "كيف أضمن حصولي على أحدث إصدار دائماً؟",
+          aHtml:
+            '<mark class="key-highlight">تصلك التحديثات داخل التطبيق تلقائياً</mark> فور صدور أي نسخة جديدة، كما <mark class="key-highlight">تتحدّث روابط التحميل في هذا الموقع تلقائياً</mark> دائماً لأحدث إصدار رسمي.',
+        },
+        {
+          q: "أين تُحفظ ملفاتي وسجل تحميلاتي؟",
+          aHtml:
+            'تُحفظ ملفاتك وسجلك محلياً على جهازك، مع إمكانية <mark class="key-highlight">تصدير السجل إلى Excel \u2066(.xlsx)\u2069 أو حذفه نهائياً في أي وقت</mark>.',
+        },
+        {
+          q: "هل يحتوي التطبيق على إعلانات؟",
+          aHtml:
+            'لا، التجربة <mark class="key-highlight">خالية تماماً من الإعلانات والنوافذ المنبثقة</mark>، مع عرض الدقة وحجم الملف قبل التحميل.',
+        },
+        {
+          q: "ماذا أفعل لو واجهت مشكلة في تحميل رابط معين؟",
+          aHtml:
+            'نحدّث المحرك دورياً لمواكبة تغييرات المنصات. تأكد من استخدام أحدث إصدار أو تواصل معنا عبر <a href="support.html" class="faq-inline-link"><mark class="key-highlight">صفحة التواصل والدعم</mark></a>.',
+        },
+      ],
+    },
+    footer: {
+      copyright: "© 2026 El_Coder Downloader",
+      support: "التواصل والدعم",
+      home: "الرئيسية",
+    },
+    changelog: {
+      eyebrow: "ملاحظات الإصدار",
+      title: "ما الجديد",
+      close: "إغلاق ملاحظات الإصدار",
+      sourceOfficial: "ملاحظات الإصدار الرسمي",
+      needHelp: "التواصل والدعم",
+      tabWindows: "ويندوز",
+      tabAndroid: "أندرويد",
+      fallbackHighlights: {
+        windows: [
+          "اختيار دقيق للدقات من \u2066144p\u2069 حتى \u20664K\u2069 مع عرض حجم الملف مسبقًا.",
+          "قائمة انتظار سريعة متعددة التدفقات مع السرعة والوقت المتبقي.",
+          "محوّل صيغ محلي مدمج بدون إنترنت يدعم 11 صيغة فيديو وصوت.",
+          "سجل تحميلات محلي مع التصدير إلى Excel \u2066(.xlsx)\u2069 بضغطة واحدة.",
+          "واجهة عربية (RTL) وإنجليزية (LTR) بمظهر فاتح وداكن.",
+        ],
+        android: [
+          "تطبيق أندرويد (\u2066Android 8.0+\u2069) مطابق لتجربة الكمبيوتر.",
+          "بطاقات واضحة لاختيار دقة الفيديو أو الصوت مع عرض الحجم مسبقًا.",
+          "قائمة انتظار بالخلفية مع شارة النشاط الخضراء والسرعة والوقت المتبقي.",
+          "محوّل محلي لاختيار الملفات من مكتبة التطبيق أو الهاتف.",
+          "تبديل فوري بين العربية والإنجليزية وتصدير السجل إلى \u2066.xlsx\u2069.",
+        ],
+      },
+    },
+    support: {
+      eyebrow: "الدعم الفني",
+      title: "التواصل والدعم",
+      subtitle: "قنوات التواصل الرسمية للدعم السريع والبلاغات التقنية.",
+      telegramTitle: "تليجرام",
+      telegramNote: "دعم مباشر وسريع للمساعدة وحل المشكلات.",
+      telegramBtn: "تواصل عبر تليجرام",
+      copyHandle: "نسخ المعرّف",
+      gmailTitle: "البريد الإلكتروني (Gmail)",
+      gmailNote: "مناسب للبلاغات التقنية المفصّلة والاستفسارات.",
+      gmailBtn: "إرسال بريد عبر Gmail",
+      copyEmail: "نسخ البريد",
+      tipTitle: "نصيحة قبل المراسلة",
+      tipText:
+        "اذكر نوع جهازك (Windows أو Android)، رقم الإصدار، ووصفاً مختصراً للمشكلة لمساعدتك بشكل أسرع.",
+      copiedHandle: "تم نسخ المعرّف:",
+      copiedEmail: "تم نسخ البريد:",
+    },
+  },
+});
