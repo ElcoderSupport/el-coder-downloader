@@ -250,9 +250,9 @@
         <div class="hero-visual">
           <div class="hero-desktop-frame">
             <img
-              src="assets/desktop-main.jpg"
+              src="assets/desktop-main.webp"
               alt="El_Coder Downloader Windows desktop main interface"
-              data-base-src="assets/desktop-main.jpg"
+              data-base-src="assets/desktop-main.webp"
               data-i18n-alt="hero.desktopFrameAlt"
               data-fallback-target="hero-desktop-fallback"
               class="hero-desktop-img"
@@ -263,26 +263,26 @@
             />
             <div id="hero-desktop-fallback" class="img-fallback" hidden>
               <span class="img-fallback-title" data-i18n="hero.fallbackMissing">Preview image unavailable</span>
-              <span class="img-fallback-path">assets/desktop-main.jpg</span>
+              <span class="img-fallback-path">assets/desktop-main.webp</span>
             </div>
           </div>
 
           <div class="hero-mobile-bezel">
             <div class="hero-mobile-screen">
               <img
-                src="assets/mobile-qualities.jpg"
+                src="assets/mobile-qualities.webp"
                 alt="El_Coder Downloader Android format and quality selector"
-                data-base-src="assets/mobile-qualities.jpg"
+                data-base-src="assets/mobile-qualities.webp"
                 data-i18n-alt="hero.mobileFrameAlt"
                 data-fallback-target="hero-mobile-fallback"
                 class="hero-mobile-img"
-                width="1440"
-                height="2816"
+                width="900"
+                height="1760"
                 decoding="async"
               />
               <div id="hero-mobile-fallback" class="img-fallback" hidden>
                 <span class="img-fallback-title" data-i18n="hero.fallbackMissing">Preview image unavailable</span>
-                <span class="img-fallback-path">assets/mobile-qualities.jpg</span>
+                <span class="img-fallback-path">assets/mobile-qualities.webp</span>
               </div>
             </div>
           </div>
@@ -393,14 +393,18 @@
               <div id="showcase-image-shell" class="showcase-image-shell">
                 <img
                   id="showcase-image"
-                  src="assets/desktop-qualities.jpg"
+                  src="assets/desktop-qualities.webp"
+                  data-base-src="assets/desktop-qualities.webp"
                   alt="El_Coder Windows Format and Quality picker"
                   class="showcase-img is-loaded"
                   decoding="async"
                 />
+                <div id="showcase-loader" class="showcase-loader" aria-hidden="true">
+                  <span class="showcase-spinner"></span>
+                </div>
                 <div id="showcase-fallback" class="img-fallback" hidden>
                   <span class="img-fallback-title" data-i18n="hero.fallbackMissing">Preview image unavailable</span>
-                  <span id="showcase-fallback-path" class="img-fallback-path">assets/desktop-qualities.jpg</span>
+                  <span id="showcase-fallback-path" class="img-fallback-path">assets/desktop-qualities.webp</span>
                 </div>
               </div>
             </div>

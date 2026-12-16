@@ -1168,6 +1168,7 @@ html[lang="ar"] .showcase-stage-label {
 }
 
 .showcase-image-shell {
+  position: relative;
   width: 100%;
   border-radius: 10px;
   overflow: hidden;
@@ -1197,11 +1198,88 @@ html[lang="ar"] .showcase-stage-label {
   width: 100%;
   height: auto;
   opacity: 0;
-  transition: opacity 180ms ease;
+  transition: opacity 200ms var(--ease-spring);
 }
 
 .showcase-img.is-loaded {
   opacity: 1;
+}
+
+.showcase-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    110deg,
+    rgba(13, 16, 22, 0.94) 25%,
+    rgba(28, 35, 48, 0.96) 50%,
+    rgba(13, 16, 22, 0.94) 75%
+  );
+  background-size: 220% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.showcase-stage.is-mobile-view .showcase-loader {
+  inset: 8px;
+  border-radius: 18px;
+}
+
+.showcase-image-shell.is-loading {
+  aspect-ratio: 1856 / 1077;
+}
+
+.showcase-stage.is-mobile-view .showcase-image-shell.is-loading {
+  aspect-ratio: 1440 / 2816;
+}
+
+.showcase-image-shell.is-loading .showcase-loader {
+  opacity: 1;
+  animation: showcaseShimmer 1.3s ease-in-out infinite;
+}
+
+.showcase-image-shell.is-loading .showcase-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.showcase-stage.is-mobile-view .showcase-image-shell.is-loading .showcase-img {
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+}
+
+.showcase-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(248, 250, 252, 0.16);
+  border-top-color: rgba(248, 250, 252, 0.82);
+  animation: showcaseSpin 650ms linear infinite;
+}
+
+@keyframes showcaseSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes showcaseShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
 }
 
 .showcase-caption {
@@ -1597,7 +1675,7 @@ html[lang="ar"] .export-chip {
   padding: 30px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 20px;
   transition: border-color var(--transition-fast);
 }
@@ -1608,9 +1686,10 @@ html[lang="ar"] .export-chip {
 
 .release-card-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 44px;
 }
 
 .release-os-icon {
@@ -1662,6 +1741,7 @@ html[lang="ar"] .export-chip {
   margin: 0 0 4px;
   font-size: 20px;
   font-weight: 700;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
@@ -1673,6 +1753,7 @@ html[lang="ar"] .release-card-title {
 .release-card-sub {
   margin: 0;
   font-size: 14px;
+  line-height: 1.5;
   color: var(--text-secondary);
 }
 
@@ -1680,8 +1761,9 @@ html[lang="ar"] .release-card-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
+  min-height: 46px;
   padding: 12px 14px;
   border-radius: 9px;
   background-color: var(--bg-frame);
@@ -1724,6 +1806,7 @@ html[lang="ar"] .release-meta-bar {
 /* Compact Windows 11 Smart App Control Notice inside Windows Card */
 .smart-app-notice {
   width: 100%;
+  margin-top: 4px;
   padding: 11px 13px;
   border-radius: 9px;
   background-color: var(--bg-frame);
@@ -2427,6 +2510,23 @@ html[lang="ar"] .support-card-title {
   }
 }
 
+@media (max-width: 900px) and (min-width: 769px) {
+  .release-card {
+    padding: 24px;
+  }
+
+  .release-badges {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .release-meta-bar {
+    padding: 11px 12px;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding-inline: 20px;
@@ -2697,5 +2797,10 @@ html[lang="ar"] .support-card-title {
   html.is-lang-switching [data-lang-animate] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .showcase-image-shell.is-loading .showcase-loader,
+  .showcase-spinner {
+    animation: none !important;
   }
 }

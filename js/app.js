@@ -195,6 +195,7 @@
 
   function applyOptionalLightScreenshots() {
     document.querySelectorAll("img[data-base-src]").forEach((img) => {
+      if (img.id === "showcase-image") return;
       const baseSrc = img.dataset.baseSrc;
       const desired = resolveScreenshotSrc(baseSrc);
       if (img.getAttribute("src") !== desired) {
@@ -207,8 +208,7 @@
       const baseSrc = showcaseImg.dataset.baseSrc;
       const desired = resolveScreenshotSrc(baseSrc);
       if (showcaseImg.getAttribute("src") !== desired) {
-        showcaseImg.dataset.lightFallback = baseSrc;
-        showcaseImg.src = desired;
+        renderShowcase({ animatePlatform: false, animateSubtab: false });
       }
     }
   }
@@ -683,8 +683,119 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 7. Interactive Interface Showcase (No Lightbox / No Zoom)
+   * 7. Interactive Interface Showcase (Background Preloading + Smooth Transitions)
    * ----------------------------------------------------------------------- */
+  const showcasePreloadCache = new Map();
+  let showcaseLoadSeq = 0;
+
+  function preloadScreenshot(src) {
+    if (!src) return Promise.resolve({ src, ok: false });
+    const existing = showcasePreloadCache.get(src);
+    if (existing && existing.status !== "error") return existing.promise;
+
+    const preloader = new Image();
+    preloader.decoding = "async";
+    const entry = {
+      img: preloader,
+      status: "loading",
+      promise: null,
+    };
+
+    entry.promise = new Promise((resolve) => {
+      let settled = false;
+      const settle = (ok) => {
+        if (settled) return;
+        settled = true;
+        entry.status = ok ? "loaded" : "error";
+        resolve({ src, ok });
+      };
+
+      const onLoad = () => {
+        if (typeof preloader.decode === "function") {
+          preloader.decode().then(
+            () => settle(true),
+            () => settle(true)
+          );
+        } else {
+          settle(true);
+        }
+      };
+
+      preloader.onload = onLoad;
+      preloader.onerror = () => settle(false);
+      preloader.src = src;
+
+      if (preloader.complete && preloader.naturalWidth > 0) {
+        entry.status = "loaded";
+        onLoad();
+      }
+    });
+
+    showcasePreloadCache.set(src, entry);
+    return entry.promise;
+  }
+
+  function isScreenshotReady(src) {
+    const entry = showcasePreloadCache.get(src);
+    return Boolean(entry && entry.status === "loaded" && entry.img && entry.img.naturalWidth > 0);
+  }
+
+  function getAllShowcaseScreenshotUrls() {
+    const dict = I18N.en || I18N[state.lang];
+    const tabsByPlatform = (dict && dict.showcase && dict.showcase.tabs) || {};
+    const urls = new Set();
+    Object.keys(tabsByPlatform).forEach((plat) => {
+      const list = tabsByPlatform[plat];
+      if (!Array.isArray(list)) return;
+      list.forEach((tab) => {
+        if (tab && tab.src) {
+          urls.add(resolveScreenshotSrc(tab.src));
+        }
+      });
+    });
+    return Array.from(urls);
+  }
+
+  function preloadPlatformScreenshots(platform) {
+    const dict = I18N.en || I18N[state.lang];
+    const list = (dict && dict.showcase && dict.showcase.tabs && dict.showcase.tabs[platform]) || [];
+    list.forEach((tab) => {
+      if (tab && tab.src) preloadScreenshot(resolveScreenshotSrc(tab.src));
+    });
+  }
+
+  function scheduleIdleShowcasePreload() {
+    const runPreload = () => {
+      getAllShowcaseScreenshotUrls().forEach((url) => {
+        preloadScreenshot(url);
+      });
+    };
+
+    const enqueueIdle = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(runPreload, { timeout: 1500 });
+      } else {
+        window.setTimeout(runPreload, 200);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      enqueueIdle();
+    } else {
+      window.addEventListener("load", enqueueIdle, { once: true });
+    }
+  }
+
+  function replayShowcaseSlide(slideWrap, slideDir) {
+    if (!slideWrap) return;
+    slideWrap.classList.remove("anim-slide-from-right", "anim-slide-from-left");
+    if (!slideDir || prefersReducedMotion()) return;
+    const isRtl = state.lang === "ar";
+    const enterFromRight = (slideDir > 0 && !isRtl) || (slideDir < 0 && isRtl);
+    void slideWrap.offsetWidth;
+    slideWrap.classList.add(enterFromRight ? "anim-slide-from-right" : "anim-slide-from-left");
+  }
+
   function renderShowcase(options) {
     const opts = options || {};
     const dict = I18N[state.lang] || I18N.en;
@@ -720,6 +831,11 @@
         button.setAttribute("aria-selected", String(idx === state.showcaseTabIndex));
         button.dataset.index = String(idx);
         button.textContent = tab.label;
+        const warmTab = () => {
+          if (tab && tab.src) preloadScreenshot(resolveScreenshotSrc(tab.src));
+        };
+        button.addEventListener("pointerenter", warmTab, { passive: true });
+        button.addEventListener("focus", warmTab, { passive: true });
         button.addEventListener("click", () => {
           if (idx === state.showcaseTabIndex) return;
           const dir = idx > state.showcaseTabIndex ? 1 : -1;
@@ -732,6 +848,7 @@
 
     const stage = document.getElementById("showcase-stage");
     const slideWrap = document.getElementById("showcase-slide-wrapper");
+    const shell = document.getElementById("showcase-image-shell");
     const img = document.getElementById("showcase-image");
     const fallback = document.getElementById("showcase-fallback");
     const fallbackPath = document.getElementById("showcase-fallback-path");
@@ -753,41 +870,94 @@
       caption.textContent = activeTab.caption;
     }
 
-    if (slideWrap && opts.slideDir && !prefersReducedMotion()) {
-      const isRtl = state.lang === "ar";
-      const enterFromRight = (opts.slideDir > 0 && !isRtl) || (opts.slideDir < 0 && isRtl);
-      slideWrap.classList.remove("anim-slide-from-right", "anim-slide-from-left");
-      void slideWrap.offsetWidth;
-      slideWrap.classList.add(enterFromRight ? "anim-slide-from-right" : "anim-slide-from-left");
-    }
-
     if (img && activeTab) {
-      if (fallback) fallback.hidden = true;
-      img.hidden = false;
+      const seq = ++showcaseLoadSeq;
+      const desiredSrc = resolveScreenshotSrc(activeTab.src);
+      const currentAttrSrc = img.getAttribute("src") || "";
+
       img.alt = activeTab.alt;
       img.dataset.baseSrc = activeTab.src;
-      const desiredSrc = resolveScreenshotSrc(activeTab.src);
       img.dataset.lightFallback = desiredSrc !== activeTab.src ? activeTab.src : "";
-      img.src = desiredSrc;
-      img.classList.add("is-loaded");
 
-      img.onload = () => {
-        img.classList.add("is-loaded");
-        if (fallback) fallback.hidden = true;
+      const setLoadingUi = (loading) => {
+        if (!shell) return;
+        shell.classList.toggle("is-loading", loading);
+        if (loading) shell.setAttribute("aria-busy", "true");
+        else shell.removeAttribute("aria-busy");
       };
-      img.onerror = () => {
-        if (img.dataset.lightFallback) {
-          const base = img.dataset.lightFallback;
-          img.dataset.lightFallback = "";
-          img.src = base;
-          return;
-        }
+
+      const showErrorUi = () => {
+        setLoadingUi(false);
+        img.classList.remove("is-loaded");
         img.hidden = true;
         if (fallback) {
           fallback.hidden = false;
           if (fallbackPath) fallbackPath.textContent = activeTab.src;
         }
       };
+
+      const commitLoadedImage = (loadedSrc, fromLoadingState) => {
+        if (seq !== showcaseLoadSeq) return;
+        if (fallback) fallback.hidden = true;
+        img.hidden = false;
+        const srcChanged = img.getAttribute("src") !== loadedSrc;
+        if (srcChanged) {
+          img.src = loadedSrc;
+        }
+        setLoadingUi(false);
+
+        if (opts.slideDir && !prefersReducedMotion()) {
+          img.classList.add("is-loaded");
+          replayShowcaseSlide(slideWrap, opts.slideDir);
+        } else if ((fromLoadingState || srcChanged) && !prefersReducedMotion()) {
+          img.classList.remove("is-loaded");
+          void img.offsetWidth;
+          img.classList.add("is-loaded");
+        } else {
+          img.classList.add("is-loaded");
+        }
+      };
+
+      // Fast path 0: exact same image is already displayed & decoded (e.g. language toggle)
+      if (currentAttrSrc === desiredSrc && img.complete && img.naturalWidth > 0 && !img.hidden) {
+        if (fallback) fallback.hidden = true;
+        setLoadingUi(false);
+        img.classList.add("is-loaded");
+        if (opts.slideDir) replayShowcaseSlide(slideWrap, opts.slideDir);
+      } else {
+        const loadPromise = preloadScreenshot(desiredSrc);
+
+        // Fast path 1: already preloaded in background or browser memory cache
+        if (isScreenshotReady(desiredSrc)) {
+          commitLoadedImage(desiredSrc, false);
+        } else {
+          // Slow/early-click path: immediately clear old screenshot & show subtle loading state
+          if (fallback) fallback.hidden = true;
+          if (slideWrap) {
+            slideWrap.classList.remove("anim-slide-from-right", "anim-slide-from-left");
+          }
+          img.hidden = false;
+          img.classList.remove("is-loaded");
+          setLoadingUi(true);
+
+          loadPromise.then((res) => {
+            if (seq !== showcaseLoadSeq) return;
+            if (res.ok) {
+              commitLoadedImage(desiredSrc, true);
+              return;
+            }
+            if (desiredSrc !== activeTab.src) {
+              preloadScreenshot(activeTab.src).then((fbRes) => {
+                if (seq !== showcaseLoadSeq) return;
+                if (fbRes.ok) commitLoadedImage(activeTab.src, true);
+                else showErrorUi();
+              });
+              return;
+            }
+            showErrorUi();
+          });
+        }
+      }
     }
 
     requestAnimationFrame(() => {
@@ -1125,6 +1295,11 @@
 
     // Showcase Platform Switcher
     document.querySelectorAll(".platform-switch-btn").forEach((btn) => {
+      const warmPlatform = () => {
+        if (btn.dataset.platform) preloadPlatformScreenshots(btn.dataset.platform);
+      };
+      btn.addEventListener("pointerenter", warmPlatform, { passive: true });
+      btn.addEventListener("focus", warmPlatform, { passive: true });
       btn.addEventListener("click", () => {
         const nextPlat = btn.dataset.platform;
         if (!nextPlat || nextPlat === state.showcasePlatform) return;
@@ -1224,11 +1399,13 @@
     initScrollNavbar();
     applyLanguageImmediate(detectInitialLanguage(), false);
     initScrollReveal();
+    scheduleIdleShowcasePreload();
 
     // Load `site-config.json` (graceful fallback on file:// or offline), then silently fetch releases
     if (typeof window.loadElCoderSiteConfig === "function") {
       state.siteConfig = await window.loadElCoderSiteConfig();
       applyOptionalLightScreenshots();
+      scheduleIdleShowcasePreload();
     }
     loadOfficialReleases(false);
   }
