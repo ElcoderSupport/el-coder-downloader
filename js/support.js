@@ -1,5 +1,5 @@
 /**
- * El_Coder Downloader — Dedicated Support Page Controller
+ * El_Coder Downloader — Documentation Support Hub Controller
  * Shares theme, language, and site-config.json seamlessly with index.html.
  */
 (function () {
@@ -23,6 +23,14 @@
 
   function getText(obj, path) {
     return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function detectInitialLanguage() {
@@ -68,12 +76,12 @@
     if (animate && !prefersReducedMotion()) {
       htmlEl.classList.add("theme-transitioning");
       window.clearTimeout(themeTimer);
-      themeTimer = window.setTimeout(() => htmlEl.classList.remove("theme-transitioning"), 280);
+      themeTimer = window.setTimeout(() => htmlEl.classList.remove("theme-transitioning"), 220);
     }
 
     htmlEl.setAttribute("data-theme", normalized);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", normalized === "dark" ? "#090B0E" : "#F8FAFC");
+    if (metaTheme) metaTheme.setAttribute("content", normalized === "dark" ? "#0A0A0C" : "#F9F9FA");
 
     if (persist) {
       try {
@@ -92,6 +100,28 @@
     const isLight = state.theme === "light";
     btn.setAttribute("aria-pressed", String(isLight));
     btn.setAttribute("aria-label", isLight ? dict.nav.themeToDark : dict.nav.themeToLight);
+  }
+
+  function renderSupportDocLists() {
+    const dict = I18N[state.lang] || I18N.en;
+    const sup = dict.support || {};
+
+    const androidStepsEl = document.getElementById("android-setup-steps");
+    if (androidStepsEl && Array.isArray(sup.androidSteps)) {
+      androidStepsEl.innerHTML = sup.androidSteps
+        .map(
+          (step, i) =>
+            `<li><span class="doc-step-index" dir="ltr">${String(i + 1).padStart(2, "0")}</span><span>${escapeHtml(step)}</span></li>`
+        )
+        .join("");
+    }
+
+    const authPointsEl = document.getElementById("support-auth-points");
+    if (authPointsEl && Array.isArray(sup.authPoints)) {
+      authPointsEl.innerHTML = sup.authPoints
+        .map((pt) => `<li>${escapeHtml(pt)}</li>`)
+        .join("");
+    }
   }
 
   function applyLanguageImmediate(lang, persist) {
@@ -122,6 +152,11 @@
       if (typeof val === "string") el.textContent = val;
     });
 
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const val = getText(dict, el.dataset.i18nAria);
+      if (typeof val === "string") el.setAttribute("aria-label", val);
+    });
+
     document.querySelectorAll(".lang-toggle-btn").forEach((btn) => {
       btn.setAttribute("aria-label", dict.nav.langSwitchAria);
       const arSpan = btn.querySelector(".lang-opt-ar");
@@ -132,6 +167,7 @@
       }
     });
 
+    renderSupportDocLists();
     updateThemeToggleA11y();
   }
 
@@ -154,7 +190,7 @@
           state.isLangTransitioning = false;
         });
       });
-    }, 125);
+    }, 110);
   }
 
   function renderSiteContactDetails() {
@@ -167,11 +203,20 @@
     const tgLinkEl = document.getElementById("support-telegram-link");
     const emailEl = document.getElementById("support-gmail-address");
     const emailLinkEl = document.getElementById("support-gmail-link");
+    const footerTgLink = document.getElementById("footer-telegram-link");
+    const footerTgHandle = document.getElementById("footer-telegram-handle");
+    const footerEmail = document.getElementById("footer-email-link");
 
     if (tgHandleEl) tgHandleEl.textContent = tgHandle;
     if (tgLinkEl) tgLinkEl.href = tgUrl;
     if (emailEl) emailEl.textContent = email;
     if (emailLinkEl) emailLinkEl.href = `mailto:${email}`;
+    if (footerTgLink) footerTgLink.href = tgUrl;
+    if (footerTgHandle) footerTgHandle.textContent = tgHandle;
+    if (footerEmail) {
+      footerEmail.href = `mailto:${email}`;
+      footerEmail.textContent = email;
+    }
   }
 
   let toastTimer = null;
@@ -194,7 +239,7 @@
         await navigator.clipboard.writeText(text);
         return true;
       } catch (_) {
-        // fall through to textarea fallback
+        // fall through
       }
     }
     try {
@@ -213,38 +258,32 @@
     }
   }
 
-  function initScrollNavbar() {
-    const navbar = document.getElementById("site-navbar");
-    if (!navbar) return;
-    const onScroll = () => navbar.classList.toggle("is-scrolled", window.scrollY > 12);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  function initScrollReveal() {
-    const elements = Array.from(document.querySelectorAll(".reveal"));
-    if (!elements.length) return;
-    if (prefersReducedMotion() || typeof window.IntersectionObserver !== "function") {
-      elements.forEach((el) => el.classList.add("is-visible"));
+  function initTocScrollSpy() {
+    const sections = Array.from(document.querySelectorAll(".doc-section[id]"));
+    const tocLinks = Array.from(document.querySelectorAll(".support-toc .toc-link[data-toc-target]"));
+    if (!sections.length || !tocLinks.length || typeof window.IntersectionObserver !== "function") {
       return;
     }
-    document.documentElement.classList.add("js-reveal-ready");
+
+    const setActive = (id) => {
+      tocLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.tocTarget === id);
+      });
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) {
+          setActive(visible[0].target.id);
+        }
       },
-      { threshold: 0.08 }
+      { rootMargin: "-90px 0px -65% 0px", threshold: 0 }
     );
-    const vh = window.innerHeight || 900;
-    elements.forEach((el) => {
-      if (el.getBoundingClientRect().top < vh * 0.95) el.classList.add("is-visible");
-      else observer.observe(el);
-    });
+
+    sections.forEach((sec) => observer.observe(sec));
   }
 
   function bindBrandIconFallbacks() {
@@ -292,16 +331,53 @@
         showToast(`${dict.support.copiedEmail} ${email}`);
       });
     }
+
+    const copyTemplateBtn = document.getElementById("copy-template-btn");
+    if (copyTemplateBtn) {
+      copyTemplateBtn.addEventListener("click", async () => {
+        const dict = I18N[state.lang] || I18N.en;
+        const tpl =
+          (dict.support && dict.support.templateText) ||
+          "OS (Windows / Android):\nApp Version:\nIssue Summary:";
+        await copyText(tpl);
+        showToast((dict.support && dict.support.copiedTemplate) || "Copied template");
+      });
+    }
+
+    // Close mobile TOC after clicking an anchor
+    const mobileToc = document.getElementById("support-toc-mobile");
+    if (mobileToc) {
+      mobileToc.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileToc.removeAttribute("open");
+        });
+      });
+    }
+
+    // Mobile Nav Drawer
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const mobileNav = document.getElementById("mobile-nav-drawer");
+    if (menuBtn && mobileNav) {
+      const setOpen = (open) => {
+        menuBtn.setAttribute("aria-expanded", String(open));
+        mobileNav.hidden = !open;
+        menuBtn.classList.toggle("is-open", open);
+      };
+      menuBtn.addEventListener("click", () => setOpen(menuBtn.getAttribute("aria-expanded") !== "true"));
+      mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+    }
   }
 
   async function init() {
     applyTheme(detectInitialTheme(), false, false);
     bindBrandIconFallbacks();
     bindInteractions();
-    initScrollNavbar();
     applyLanguageImmediate(detectInitialLanguage(), false);
     renderSiteContactDetails();
-    initScrollReveal();
+    initTocScrollSpy();
 
     if (typeof window.loadElCoderSiteConfig === "function") {
       state.siteConfig = await window.loadElCoderSiteConfig();

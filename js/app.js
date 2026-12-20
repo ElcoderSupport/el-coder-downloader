@@ -2,11 +2,11 @@
  * El_Coder Downloader — Production Landing Page Controller
  *
  * - Loads `site-config.json` with built-in defaults
- * - Default Light theme + browser-language auto-detection (persisted in localStorage)
- * - Silent background release fetcher for `ElcoderSupport/el-coder-downloader`
- *   with 15-minute localStorage caching, universal/arm64-v8a APK selection, and zero GitHub branding
- * - Smooth AR/EN transitions, sliding pill indicators, scroll reveal, smooth 8-item FAQ, What's New modal
- * - Image Lightbox / Zoom intentionally disabled
+ * - Default Light theme (#F9F9FA) / Dark theme (#0A0A0C) + browser-language auto-detection
+ * - Auto-detecting platform Hero (Windows Desktop vs. Android App) with live preview swap
+ * - Interactive 4-Step Workflow Stage (01 -> 04) with background WebP preloading
+ * - Bilingual Comparison Matrix, 8-item FAQ Accordion, What's New Modal, and
+ *   silent background release fetcher with 15-minute localStorage caching
  */
 (function () {
   "use strict";
@@ -131,7 +131,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 2. Theme Switcher (Default Light + Smooth 250ms Transition)
+   * 2. Theme Switcher (Light #F9F9FA / Dark #0A0A0C)
    * ----------------------------------------------------------------------- */
   let themeTransitionTimer = null;
 
@@ -145,14 +145,14 @@
       window.clearTimeout(themeTransitionTimer);
       themeTransitionTimer = window.setTimeout(() => {
         htmlEl.classList.remove("theme-transitioning");
-      }, 280);
+      }, 220);
     }
 
     htmlEl.setAttribute("data-theme", normalized);
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", normalized === "dark" ? "#090B0E" : "#F8FAFC");
+      metaTheme.setAttribute("content", normalized === "dark" ? "#0A0A0C" : "#F9F9FA");
     }
 
     if (persist) {
@@ -176,11 +176,6 @@
     btn.setAttribute("aria-label", isLight ? dict.nav.themeToDark : dict.nav.themeToLight);
   }
 
-  /**
-   * Resolves optional `*-light.jpg` screenshot variants when declared in `site-config.json`
-   * (`lightScreenshots: ["desktop-main-light.jpg", ...]`), falling back silently to default `.jpg`
-   * with zero 404 console errors.
-   */
   function resolveScreenshotSrc(defaultSrc) {
     if (state.theme !== "light" || !defaultSrc) return defaultSrc;
     const list = state.siteConfig && state.siteConfig.lightScreenshots;
@@ -208,7 +203,7 @@
       const baseSrc = showcaseImg.dataset.baseSrc;
       const desired = resolveScreenshotSrc(baseSrc);
       if (showcaseImg.getAttribute("src") !== desired) {
-        renderShowcase({ animatePlatform: false, animateSubtab: false });
+        renderShowcase();
       }
     }
   }
@@ -333,10 +328,6 @@
     );
   }
 
-  /**
-   * Picks the best Android APK when a release contains multiple ABI splits:
-   * Priority: universal -> arm64-v8a / arm64 -> arch-neutral APK -> first APK.
-   */
   function pickBestAndroidApk(assets) {
     const apkPat = CONFIG.androidAssetPattern || /\.apk$/i;
     const apks = assets.filter((a) => a && typeof a.name === "string" && apkPat.test(a.name));
@@ -468,7 +459,6 @@
         writeCache(cacheKey, resolved);
         state.releaseFetchFailed = !state.releases.windows.downloadUrl && !state.releases.android.downloadUrl;
       } else {
-        // No releases published yet: try stale cache before showing retry fallback
         const stale = readCache(cacheKey, Infinity);
         if (stale) {
           state.releases = mergeReleases(state.releases, stale);
@@ -503,8 +493,43 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 5. Rendering: Hero OS-Aware CTA & Dual-Platform Release Cards
+   * 5. Hero Platform State, Releases & Site Contact Links
    * ----------------------------------------------------------------------- */
+  function renderHeroPlatformVisual() {
+    const dict = I18N[state.lang] || I18N.en;
+    const isAndroid = state.heroPlatform === "android";
+
+    document.querySelectorAll(".hero-platform-btn").forEach((btn) => {
+      const active = btn.dataset.heroPlatform === state.heroPlatform;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    const heroFrame = document.getElementById("hero-frame");
+    const heroCaption = document.getElementById("hero-frame-caption");
+    const heroFrameVer = document.getElementById("hero-frame-version");
+    const desktopWrap = document.getElementById("hero-preview-desktop");
+    const androidWrap = document.getElementById("hero-preview-android");
+
+    if (heroFrame) {
+      heroFrame.classList.toggle("is-windows-view", !isAndroid);
+      heroFrame.classList.toggle("is-android-view", isAndroid);
+    }
+    if (heroCaption) {
+      heroCaption.textContent = isAndroid
+        ? dict.hero.previewAndroidMeta
+        : dict.hero.previewWindowsMeta;
+    }
+    if (heroFrameVer) {
+      const activeRel = isAndroid ? state.releases.android : state.releases.windows;
+      heroFrameVer.textContent = activeRel.version || state.releases.latestVersion;
+    }
+    if (desktopWrap && androidWrap) {
+      desktopWrap.hidden = isAndroid;
+      androidWrap.hidden = !isAndroid;
+    }
+  }
+
   function renderReleases() {
     const dict = I18N[state.lang] || I18N.en;
     const rel = state.releases;
@@ -522,11 +547,6 @@
     const heroPrimaryIconWin = document.getElementById("hero-icon-windows");
     const heroPrimaryIconAnd = document.getElementById("hero-icon-android");
     const heroMeta = document.getElementById("hero-primary-meta");
-
-    const heroSwitchBtn = document.getElementById("hero-switch-platform");
-    const heroSwitchLabel = document.getElementById("hero-switch-label");
-    const heroSwitchIconWin = document.getElementById("hero-switch-icon-windows");
-    const heroSwitchIconAnd = document.getElementById("hero-switch-icon-android");
 
     if (heroPrimaryBtn) {
       if (activeRel.downloadUrl) {
@@ -548,19 +568,10 @@
     }
     if (heroMeta) {
       const sizeText = activeRel.sizeLabel || formatBytes(activeRel.sizeBytes);
-      heroMeta.innerHTML = `<span dir="ltr">${escapeHtml(activeRel.version)}</span> <span aria-hidden="true">•</span> <span dir="ltr">${escapeHtml(sizeText)}</span> <span aria-hidden="true">•</span> <span>${escapeHtml(reqLabel)}</span>`;
+      heroMeta.innerHTML = `<span class="mono" dir="ltr">${escapeHtml(activeRel.version)}</span> <span aria-hidden="true">&middot;</span> <span class="mono" dir="ltr">${escapeHtml(sizeText)}</span> <span aria-hidden="true">&middot;</span> <span>${escapeHtml(reqLabel)}</span>`;
     }
 
-    if (heroSwitchBtn && heroSwitchLabel) {
-      heroSwitchLabel.textContent = isAndroidHero
-        ? dict.hero.switchToWindows
-        : dict.hero.switchToAndroid;
-      heroSwitchBtn.dataset.targetPlatform = isAndroidHero ? "windows" : "android";
-    }
-    if (heroSwitchIconWin && heroSwitchIconAnd) {
-      heroSwitchIconWin.toggleAttribute("hidden", !isAndroidHero);
-      heroSwitchIconAnd.toggleAttribute("hidden", isAndroidHero);
-    }
+    renderHeroPlatformVisual();
 
     const winDate = formatReleaseDate(rel.windows.publishedAt, state.lang);
     const andDate = formatReleaseDate(rel.android.publishedAt, state.lang);
@@ -600,6 +611,24 @@
     }
   }
 
+  function renderFooterContactLinks() {
+    const cfg = state.siteConfig;
+    const tgHandle = cfg.telegramHandle || "@Drmino02";
+    const tgUrl = cfg.telegramUrl || "https://t.me/Drmino02";
+    const email = cfg.supportEmail || "elcoder.support@gmail.com";
+
+    const tgLink = document.getElementById("footer-telegram-link");
+    const tgHandleEl = document.getElementById("footer-telegram-handle");
+    const emailLink = document.getElementById("footer-email-link");
+
+    if (tgLink) tgLink.href = tgUrl;
+    if (tgHandleEl) tgHandleEl.textContent = tgHandle;
+    if (emailLink) {
+      emailLink.href = `mailto:${email}`;
+      emailLink.textContent = email;
+    }
+  }
+
   function setSlotText(slotName, value) {
     document.querySelectorAll(`[data-slot="${slotName}"]`).forEach((el) => {
       if (el.dataset.preserveDot === "true") {
@@ -628,62 +657,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 6. Sliding Pill Indicators (Exact Geometry in Both LTR and RTL)
-   * ----------------------------------------------------------------------- */
-  function positionIndicator(container, indicator, activeEl, opts) {
-    if (!container || !indicator || !activeEl) return;
-    const options = opts || {};
-    const containerRect = container.getBoundingClientRect();
-    const activeRect = activeEl.getBoundingClientRect();
-    if (containerRect.width === 0 || activeRect.width === 0) return;
-
-    const style = window.getComputedStyle(container);
-    const borderLeft = parseFloat(style.borderLeftWidth) || 0;
-    const borderTop = parseFloat(style.borderTopWidth) || 0;
-
-    const x = Math.round((activeRect.left - containerRect.left - borderLeft) * 100) / 100;
-    const y = Math.round((activeRect.top - containerRect.top - borderTop) * 100) / 100;
-    const width = Math.round(activeRect.width * 100) / 100;
-    const height = Math.round(activeRect.height * 100) / 100;
-
-    if (options.instant) indicator.classList.add("no-pill-transition");
-
-    indicator.style.width = `${width}px`;
-    if (options.includeY) {
-      indicator.style.height = `${height}px`;
-      indicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    } else {
-      indicator.style.transform = `translate3d(${x}px, 0, 0)`;
-    }
-    indicator.classList.add("is-ready");
-
-    if (options.instant) {
-      void indicator.offsetWidth;
-      indicator.classList.remove("no-pill-transition");
-    }
-  }
-
-  function updatePlatformPill(instant) {
-    const container = document.getElementById("platform-switcher");
-    const indicator = document.getElementById("platform-pill-indicator");
-    const activeBtn = container && container.querySelector(".platform-switch-btn.is-active");
-    positionIndicator(container, indicator, activeBtn, { instant: Boolean(instant), includeY: false });
-  }
-
-  function updateSubtabPill(instant) {
-    const container = document.getElementById("showcase-tablist");
-    const indicator = document.getElementById("subtab-pill-indicator");
-    const activeBtn = container && container.querySelector(".screen-tab-btn.is-active");
-    positionIndicator(container, indicator, activeBtn, { instant: Boolean(instant), includeY: true });
-  }
-
-  function syncAllSlidingPills(instant) {
-    updatePlatformPill(instant);
-    updateSubtabPill(instant);
-  }
-
-  /* --------------------------------------------------------------------------
-   * 7. Interactive Interface Showcase (Background Preloading + Smooth Transitions)
+   * 6. Interactive 4-Step Workflow Stage (Preloading + Crisp Transitions)
    * ----------------------------------------------------------------------- */
   const showcasePreloadCache = new Map();
   let showcaseLoadSeq = 0;
@@ -712,10 +686,7 @@
 
       const onLoad = () => {
         if (typeof preloader.decode === "function") {
-          preloader.decode().then(
-            () => settle(true),
-            () => settle(true)
-          );
+          preloader.decode().then(() => settle(true), () => settle(true));
         } else {
           settle(true);
         }
@@ -740,22 +711,6 @@
     return Boolean(entry && entry.status === "loaded" && entry.img && entry.img.naturalWidth > 0);
   }
 
-  function getAllShowcaseScreenshotUrls() {
-    const dict = I18N.en || I18N[state.lang];
-    const tabsByPlatform = (dict && dict.showcase && dict.showcase.tabs) || {};
-    const urls = new Set();
-    Object.keys(tabsByPlatform).forEach((plat) => {
-      const list = tabsByPlatform[plat];
-      if (!Array.isArray(list)) return;
-      list.forEach((tab) => {
-        if (tab && tab.src) {
-          urls.add(resolveScreenshotSrc(tab.src));
-        }
-      });
-    });
-    return Array.from(urls);
-  }
-
   function preloadPlatformScreenshots(platform) {
     const dict = I18N.en || I18N[state.lang];
     const list = (dict && dict.showcase && dict.showcase.tabs && dict.showcase.tabs[platform]) || [];
@@ -766,14 +721,13 @@
 
   function scheduleIdleShowcasePreload() {
     const runPreload = () => {
-      getAllShowcaseScreenshotUrls().forEach((url) => {
-        preloadScreenshot(url);
-      });
+      preloadPlatformScreenshots("windows");
+      preloadPlatformScreenshots("android");
     };
 
     const enqueueIdle = () => {
       if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(runPreload, { timeout: 1500 });
+        window.requestIdleCallback(runPreload, { timeout: 1400 });
       } else {
         window.setTimeout(runPreload, 200);
       }
@@ -786,21 +740,11 @@
     }
   }
 
-  function replayShowcaseSlide(slideWrap, slideDir) {
-    if (!slideWrap) return;
-    slideWrap.classList.remove("anim-slide-from-right", "anim-slide-from-left");
-    if (!slideDir || prefersReducedMotion()) return;
-    const isRtl = state.lang === "ar";
-    const enterFromRight = (slideDir > 0 && !isRtl) || (slideDir < 0 && isRtl);
-    void slideWrap.offsetWidth;
-    slideWrap.classList.add(enterFromRight ? "anim-slide-from-right" : "anim-slide-from-left");
-  }
-
-  function renderShowcase(options) {
-    const opts = options || {};
+  function renderShowcase() {
     const dict = I18N[state.lang] || I18N.en;
     const platform = state.showcasePlatform;
-    const tabs = dict.showcase.tabs[platform] || [];
+    const tabs = (dict.showcase && dict.showcase.tabs && dict.showcase.tabs[platform]) || [];
+    if (!tabs.length) return;
     if (state.showcaseTabIndex >= tabs.length) state.showcaseTabIndex = 0;
     const activeTab = tabs[state.showcaseTabIndex] || tabs[0];
 
@@ -810,50 +754,48 @@
       btn.setAttribute("aria-selected", String(active));
     });
 
-    const tabList = document.getElementById("showcase-tablist");
-    if (tabList) {
-      let subIndicator = document.getElementById("subtab-pill-indicator");
-      if (!subIndicator) {
-        subIndicator = document.createElement("span");
-        subIndicator.id = "subtab-pill-indicator";
-        subIndicator.className = "subtab-pill-indicator";
-        subIndicator.setAttribute("aria-hidden", "true");
-      }
+    const rail = document.getElementById("workflow-step-rail");
+    if (rail) {
+      rail.innerHTML = "";
+      tabs.forEach((step, idx) => {
+        const isActive = idx === state.showcaseTabIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step-btn" + (isActive ? " is-active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.dataset.stepIndex = String(idx);
 
-      tabList.querySelectorAll(".screen-tab-btn").forEach((b) => b.remove());
-      if (!subIndicator.parentNode) tabList.appendChild(subIndicator);
+        btn.innerHTML =
+          `<span class="step-num" dir="ltr">${escapeHtml(step.num || String(idx + 1).padStart(2, "0"))}</span>` +
+          `<span class="step-body">` +
+          `<span class="step-title">${escapeHtml(step.title || step.label)}</span>` +
+          `<span class="step-desc">${escapeHtml(step.caption)}</span>` +
+          (step.meta ? `<span class="step-meta">${escapeHtml(step.meta)}</span>` : "") +
+          `</span>`;
 
-      tabs.forEach((tab, idx) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "screen-tab-btn" + (idx === state.showcaseTabIndex ? " is-active" : "");
-        button.setAttribute("role", "tab");
-        button.setAttribute("aria-selected", String(idx === state.showcaseTabIndex));
-        button.dataset.index = String(idx);
-        button.textContent = tab.label;
-        const warmTab = () => {
-          if (tab && tab.src) preloadScreenshot(resolveScreenshotSrc(tab.src));
+        const warm = () => {
+          if (step && step.src) preloadScreenshot(resolveScreenshotSrc(step.src));
         };
-        button.addEventListener("pointerenter", warmTab, { passive: true });
-        button.addEventListener("focus", warmTab, { passive: true });
-        button.addEventListener("click", () => {
+        btn.addEventListener("pointerenter", warm, { passive: true });
+        btn.addEventListener("focus", warm, { passive: true });
+        btn.addEventListener("click", () => {
           if (idx === state.showcaseTabIndex) return;
-          const dir = idx > state.showcaseTabIndex ? 1 : -1;
           state.showcaseTabIndex = idx;
-          renderShowcase({ slideDir: dir, animateSubtab: true });
+          renderShowcase();
         });
-        tabList.appendChild(button);
+
+        rail.appendChild(btn);
       });
     }
 
     const stage = document.getElementById("showcase-stage");
-    const slideWrap = document.getElementById("showcase-slide-wrapper");
-    const shell = document.getElementById("showcase-image-shell");
     const img = document.getElementById("showcase-image");
     const fallback = document.getElementById("showcase-fallback");
     const fallbackPath = document.getElementById("showcase-fallback-path");
     const caption = document.getElementById("showcase-caption");
     const stageBadge = document.getElementById("showcase-stage-label");
+    const counter = document.getElementById("showcase-step-counter");
 
     if (stage) {
       stage.classList.toggle("is-mobile-view", platform === "android");
@@ -863,7 +805,13 @@
     if (stageBadge && activeTab) {
       const platLabel =
         platform === "windows" ? dict.showcase.platformWindows : dict.showcase.platformAndroid;
-      stageBadge.textContent = `${platLabel} • ${activeTab.label}`;
+      stageBadge.textContent = `${platLabel} · ${activeTab.title || activeTab.label}`;
+    }
+
+    if (counter) {
+      const idxLabel = String(state.showcaseTabIndex + 1).padStart(2, "0");
+      const totalLabel = String(tabs.length).padStart(2, "0");
+      counter.textContent = `${idxLabel} / ${totalLabel}`;
     }
 
     if (caption && activeTab) {
@@ -878,16 +826,15 @@
       img.alt = activeTab.alt;
       img.dataset.baseSrc = activeTab.src;
       img.dataset.lightFallback = desiredSrc !== activeTab.src ? activeTab.src : "";
-
-      const setLoadingUi = (loading) => {
-        if (!shell) return;
-        shell.classList.toggle("is-loading", loading);
-        if (loading) shell.setAttribute("aria-busy", "true");
-        else shell.removeAttribute("aria-busy");
-      };
+      if (platform === "android") {
+        img.width = 900;
+        img.height = 1760;
+      } else {
+        img.width = 1862;
+        img.height = 1077;
+      }
 
       const showErrorUi = () => {
-        setLoadingUi(false);
         img.classList.remove("is-loaded");
         img.hidden = true;
         if (fallback) {
@@ -896,7 +843,7 @@
         }
       };
 
-      const commitLoadedImage = (loadedSrc, fromLoadingState) => {
+      const commitImage = (loadedSrc) => {
         if (seq !== showcaseLoadSeq) return;
         if (fallback) fallback.hidden = true;
         img.hidden = false;
@@ -904,12 +851,7 @@
         if (srcChanged) {
           img.src = loadedSrc;
         }
-        setLoadingUi(false);
-
-        if (opts.slideDir && !prefersReducedMotion()) {
-          img.classList.add("is-loaded");
-          replayShowcaseSlide(slideWrap, opts.slideDir);
-        } else if ((fromLoadingState || srcChanged) && !prefersReducedMotion()) {
+        if (srcChanged && !prefersReducedMotion()) {
           img.classList.remove("is-loaded");
           void img.offsetWidth;
           img.classList.add("is-loaded");
@@ -918,56 +860,59 @@
         }
       };
 
-      // Fast path 0: exact same image is already displayed & decoded (e.g. language toggle)
       if (currentAttrSrc === desiredSrc && img.complete && img.naturalWidth > 0 && !img.hidden) {
         if (fallback) fallback.hidden = true;
-        setLoadingUi(false);
         img.classList.add("is-loaded");
-        if (opts.slideDir) replayShowcaseSlide(slideWrap, opts.slideDir);
+      } else if (isScreenshotReady(desiredSrc)) {
+        commitImage(desiredSrc);
       } else {
-        const loadPromise = preloadScreenshot(desiredSrc);
-
-        // Fast path 1: already preloaded in background or browser memory cache
-        if (isScreenshotReady(desiredSrc)) {
-          commitLoadedImage(desiredSrc, false);
-        } else {
-          // Slow/early-click path: immediately clear old screenshot & show subtle loading state
-          if (fallback) fallback.hidden = true;
-          if (slideWrap) {
-            slideWrap.classList.remove("anim-slide-from-right", "anim-slide-from-left");
+        if (fallback) fallback.hidden = true;
+        img.hidden = false;
+        preloadScreenshot(desiredSrc).then((res) => {
+          if (seq !== showcaseLoadSeq) return;
+          if (res.ok) {
+            commitImage(desiredSrc);
+            return;
           }
-          img.hidden = false;
-          img.classList.remove("is-loaded");
-          setLoadingUi(true);
-
-          loadPromise.then((res) => {
-            if (seq !== showcaseLoadSeq) return;
-            if (res.ok) {
-              commitLoadedImage(desiredSrc, true);
-              return;
-            }
-            if (desiredSrc !== activeTab.src) {
-              preloadScreenshot(activeTab.src).then((fbRes) => {
-                if (seq !== showcaseLoadSeq) return;
-                if (fbRes.ok) commitLoadedImage(activeTab.src, true);
-                else showErrorUi();
-              });
-              return;
-            }
-            showErrorUi();
-          });
-        }
+          if (desiredSrc !== activeTab.src) {
+            preloadScreenshot(activeTab.src).then((fbRes) => {
+              if (seq !== showcaseLoadSeq) return;
+              if (fbRes.ok) commitImage(activeTab.src);
+              else showErrorUi();
+            });
+            return;
+          }
+          showErrorUi();
+        });
       }
     }
-
-    requestAnimationFrame(() => {
-      updatePlatformPill(!opts.animatePlatform);
-      updateSubtabPill(!opts.animateSubtab);
-    });
   }
 
   /* --------------------------------------------------------------------------
-   * 8. Smooth Bilingual AR (RTL) <-> EN (LTR) Switching
+   * 7. Comparison Matrix Bilingual Rendering
+   * ----------------------------------------------------------------------- */
+  function renderCompareTable() {
+    const dict = I18N[state.lang] || I18N.en;
+    const tbody = document.getElementById("compare-tbody");
+    if (!tbody || !dict.compare || !Array.isArray(dict.compare.rows)) return;
+
+    const winLabel = dict.compare.colWindows || "Windows Desktop";
+    const andLabel = dict.compare.colAndroid || "Android App";
+
+    tbody.innerHTML = dict.compare.rows
+      .map(
+        (row) =>
+          `<tr>` +
+          `<th scope="row">${escapeHtml(row.spec)}</th>` +
+          `<td data-label="${escapeHtml(winLabel)}">${escapeHtml(row.win)}</td>` +
+          `<td data-label="${escapeHtml(andLabel)}">${escapeHtml(row.and)}</td>` +
+          `</tr>`
+      )
+      .join("");
+  }
+
+  /* --------------------------------------------------------------------------
+   * 8. Bilingual AR (RTL) <-> EN (LTR) Switching
    * ----------------------------------------------------------------------- */
   function applyLanguageImmediate(lang, persist) {
     const normalized = lang === "ar" ? "ar" : "en";
@@ -1006,14 +951,12 @@
       if (typeof val === "string") el.setAttribute("aria-label", val);
     });
 
-    // Render trusted Authenticity Notice HTML with <mark class="key-highlight">
     const authTextEl = document.getElementById("official-source-text");
     if (authTextEl && dict.download && dict.download.authHtml) {
       authTextEl.innerHTML = dict.download.authHtml;
     }
 
-    // Update all 8 FAQ items cleanly (preserving open state)
-    const faqItems = dict.faq.items || [];
+    const faqItems = (dict.faq && dict.faq.items) || [];
     document.querySelectorAll(".faq-item").forEach((item, idx) => {
       const entry = faqItems[idx];
       if (!entry) return;
@@ -1035,14 +978,9 @@
 
     updateThemeToggleA11y();
     updateRetryButtonState();
+    renderCompareTable();
     renderReleases();
-    renderShowcase({ animatePlatform: false, animateSubtab: false });
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        syncAllSlidingPills(true);
-      });
-    });
+    renderShowcase();
   }
 
   function switchLanguageAnimated(nextLang) {
@@ -1060,25 +998,16 @@
       applyLanguageImmediate(nextLang, true);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          syncAllSlidingPills(true);
           htmlEl.classList.remove("is-lang-switching");
           state.isLangTransitioning = false;
         });
       });
-    }, 125);
+    }, 110);
   }
 
   /* --------------------------------------------------------------------------
-   * 9. Scroll Reveal & Sticky Glass Navbar
+   * 9. Quiet Scroll Reveal
    * ----------------------------------------------------------------------- */
-  function initScrollNavbar() {
-    const navbar = document.getElementById("site-navbar");
-    if (!navbar) return;
-    const onScroll = () => navbar.classList.toggle("is-scrolled", window.scrollY > 12);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
   function initScrollReveal() {
     const elements = Array.from(document.querySelectorAll(".reveal"));
     if (!elements.length) return;
@@ -1099,13 +1028,13 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
 
     const vh = window.innerHeight || 900;
     elements.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.95) {
+      if (rect.top < vh * 0.96) {
         el.classList.add("is-visible");
       } else {
         observer.observe(el);
@@ -1114,7 +1043,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 10. What's New (Changelog) Modal — Zero GitHub Branding
+   * 10. What's New (Release Notes) Modal
    * ----------------------------------------------------------------------- */
   function openModalElement(modalEl) {
     if (!modalEl) return;
@@ -1134,7 +1063,7 @@
       }
     };
     if (prefersReducedMotion()) finish();
-    else window.setTimeout(finish, 220);
+    else window.setTimeout(finish, 180);
   }
 
   function renderChangelogContent() {
@@ -1188,7 +1117,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 11. Event Binding & Image Fallback Safety
+   * 11. Event Binding & Image Fallbacks
    * ----------------------------------------------------------------------- */
   function bindImageFallbacks() {
     document.querySelectorAll("img[data-brand-icon]").forEach((img) => {
@@ -1219,20 +1148,6 @@
     });
   }
 
-  function bindPillResizeObservers() {
-    window.addEventListener("resize", () => syncAllSlidingPills(true), { passive: true });
-    if (typeof window.ResizeObserver === "function") {
-      const ro = new ResizeObserver(() => syncAllSlidingPills(true));
-      const pSwitch = document.getElementById("platform-switcher");
-      const sTabs = document.getElementById("showcase-tablist");
-      if (pSwitch) ro.observe(pSwitch);
-      if (sTabs) ro.observe(sTabs);
-    }
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => syncAllSlidingPills(true));
-    }
-  }
-
   function openFaqById(id) {
     const item = document.getElementById(id);
     if (!item) return;
@@ -1257,15 +1172,17 @@
       });
     }
 
-    const heroSwitchBtn = document.getElementById("hero-switch-platform");
-    if (heroSwitchBtn) {
-      heroSwitchBtn.addEventListener("click", () => {
-        state.heroPlatform = state.heroPlatform === "windows" ? "android" : "windows";
+    // Hero Windows / Android Segmented Switcher
+    document.querySelectorAll(".hero-platform-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextPlat = btn.dataset.heroPlatform;
+        if (!nextPlat || nextPlat === state.heroPlatform) return;
+        state.heroPlatform = nextPlat;
         renderReleases();
       });
-    }
+    });
 
-    // Download buttons: if binary link isn't available yet, retry silently & surface retry bar
+    // Download buttons: retry silently if direct binary link not resolved yet
     document.querySelectorAll("[data-download-action]").forEach((link) => {
       link.addEventListener("click", (e) => {
         if (link.dataset.ready !== "true") {
@@ -1284,7 +1201,7 @@
       retryBtn.addEventListener("click", () => loadOfficialReleases(true));
     }
 
-    // Windows 11 Smart App Control link -> smoothly jump to & open FAQ #2
+    // Windows 11 Smart App Control link -> jump to & open FAQ #2
     const smartAppLink = document.getElementById("smart-app-faq-jump");
     if (smartAppLink) {
       smartAppLink.addEventListener("click", (e) => {
@@ -1293,7 +1210,7 @@
       });
     }
 
-    // Showcase Platform Switcher
+    // Workflow Platform Switcher
     document.querySelectorAll(".platform-switch-btn").forEach((btn) => {
       const warmPlatform = () => {
         if (btn.dataset.platform) preloadPlatformScreenshots(btn.dataset.platform);
@@ -1303,28 +1220,31 @@
       btn.addEventListener("click", () => {
         const nextPlat = btn.dataset.platform;
         if (!nextPlat || nextPlat === state.showcasePlatform) return;
-        const slideDir = nextPlat === "android" ? 1 : -1;
         state.showcasePlatform = nextPlat;
         state.showcaseTabIndex = 0;
-        renderShowcase({ slideDir, animatePlatform: true, animateSubtab: false });
+        renderShowcase();
       });
     });
 
-    // Keyboard arrow support on Showcase sub-tabs
-    const tabList = document.getElementById("showcase-tablist");
-    if (tabList) {
-      tabList.addEventListener("keydown", (e) => {
+    // Keyboard navigation on 4-Step Workflow Rail
+    const rail = document.getElementById("workflow-step-rail");
+    if (rail) {
+      rail.addEventListener("keydown", (e) => {
         const dict = I18N[state.lang] || I18N.en;
-        const tabs = dict.showcase.tabs[state.showcasePlatform] || [];
+        const tabs = (dict.showcase && dict.showcase.tabs && dict.showcase.tabs[state.showcasePlatform]) || [];
         if (!tabs.length) return;
         const isRtl = state.lang === "ar";
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        let delta = 0;
+        if (e.key === "ArrowDown" || (e.key === "ArrowRight" && !isRtl) || (e.key === "ArrowLeft" && isRtl)) {
+          delta = 1;
+        } else if (e.key === "ArrowUp" || (e.key === "ArrowLeft" && !isRtl) || (e.key === "ArrowRight" && isRtl)) {
+          delta = -1;
+        }
+        if (delta !== 0) {
           e.preventDefault();
-          const delta =
-            (e.key === "ArrowRight" && !isRtl) || (e.key === "ArrowLeft" && isRtl) ? 1 : -1;
           state.showcaseTabIndex = (state.showcaseTabIndex + delta + tabs.length) % tabs.length;
-          renderShowcase({ slideDir: delta, animateSubtab: true });
-          const activeBtn = tabList.querySelector(".screen-tab-btn.is-active");
+          renderShowcase();
+          const activeBtn = rail.querySelector(".step-btn.is-active");
           if (activeBtn) activeBtn.focus();
         }
       });
@@ -1390,20 +1310,19 @@
     state.detectedPlatform = detectPlatform();
     state.heroPlatform = state.detectedPlatform;
     state.showcasePlatform = state.detectedPlatform;
-    state.showcaseTabIndex = state.detectedPlatform === "windows" ? 1 : 0;
+    state.showcaseTabIndex = 0;
 
     applyTheme(detectInitialTheme(), false, false);
     bindImageFallbacks();
     bindInteractions();
-    bindPillResizeObservers();
-    initScrollNavbar();
     applyLanguageImmediate(detectInitialLanguage(), false);
+    renderFooterContactLinks();
     initScrollReveal();
     scheduleIdleShowcasePreload();
 
-    // Load `site-config.json` (graceful fallback on file:// or offline), then silently fetch releases
     if (typeof window.loadElCoderSiteConfig === "function") {
       state.siteConfig = await window.loadElCoderSiteConfig();
+      renderFooterContactLinks();
       applyOptionalLightScreenshots();
       scheduleIdleShowcasePreload();
     }
