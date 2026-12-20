@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK8N2QHT"></script>
 <script>
@@ -8,16 +8,23 @@
   gtag('js', new Date());
 </script>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>El_Coder Downloader — Fast Media Downloading &amp; Format Conversion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El_Coder Downloader — Download. Convert. Keep.</title>
   <meta
     name="description"
-    content="Fast video & playlist downloads with local 11-format conversion on Windows & Android."
+    content="Save media in the quality you choose. Convert it on your device with support for 11 formats on Windows & Android."
   />
-  <meta name="theme-color" content="#F9F9FA" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="El_Coder Downloader — Download. Convert. Keep." />
+  <meta
+    property="og:description"
+    content="Save media in the quality you choose. Convert it on your device with support for 11 formats on Windows & Android."
+  />
+  <meta property="og:image" content="assets/desktop-main.jpg" />
+  <meta name="theme-color" content="#0A0A0C" />
   <link rel="icon" type="image/x-icon" href="assets/app.ico" />
 
-  <!-- Pre-paint theme & language detection (zero flash) -->
+  <!-- Pre-paint theme (Dark Figma default) & browser-language detection -->
   <script>
     (function () {
       try {
@@ -29,10 +36,10 @@
             ? qTheme
             : savedTheme === "dark" || savedTheme === "light"
               ? savedTheme
-              : "light";
+              : "dark";
         document.documentElement.setAttribute("data-theme", theme);
         var metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0A0A0C" : "#F9F9FA");
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0A0A0C" : "#FAFAFA");
 
         var qLang = (params.get("lang") || "").toLowerCase();
         var savedLang = localStorage.getItem("el_coder_lang");
@@ -56,11 +63,11 @@
     })();
   </script>
 
-  <!-- Typography: Host Grotesk (Latin), IBM Plex Sans Arabic (RTL), JetBrains Mono (Specs & Telemetry) -->
+  <!-- Typography: Inter (Figma Latin), IBM Plex Sans Arabic (RTL), JetBrains Mono (Labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -73,46 +80,36 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- =====================================================================
-       1. MINIMAL UTILITY HEADER
-       ===================================================================== -->
-  <header id="site-navbar" class="site-header">
-    <div class="wrap header-inner" data-lang-animate>
-      <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to content</a>
 
-      <a href="#" class="brand" aria-label="El_Coder Downloader Home">
-        <span class="brand-icon-wrap">
-          <img
-            src="assets/app.ico"
-            alt="El_Coder icon"
-            class="brand-icon-img"
-            data-brand-icon
-            width="30"
-            height="30"
-          />
-          <span class="brand-icon-fallback" hidden>EL_C</span>
+  <!-- =====================================================================
+       1. MINIMAL TOP NAVIGATION BAR (FIGMA 2:3 + 2:228)
+       ===================================================================== -->
+  <header id="site-navbar" class="site-nav">
+    <div class="wrap nav-inner" data-lang-animate>
+      <a href="#top" class="brand" aria-label="El_Coder Downloader Home">
+        <span class="brand-mark">
+          <img src="assets/app.ico" alt="El_Coder icon" data-brand-icon width="30" height="30" />
+          <span class="brand-mark-fallback" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+          </span>
         </span>
-        <span class="brand-lockup">
-          <span class="brand-wordmark" dir="ltr">EL<span class="underscore">_</span>CODER</span>
-          <span class="brand-tag" data-i18n="nav.tag">Downloader</span>
-        </span>
+        <span class="brand-name">El_Coder</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#interface" class="nav-link" data-i18n="nav.interface">Interface</a>
-        <a href="#features" class="nav-link" data-i18n="nav.features">Features</a>
-        <a href="#compare" class="nav-link" data-i18n="nav.compare">Compare</a>
-        <a href="#download" class="nav-link" data-i18n="nav.download">Download</a>
+        <a href="#workflows" class="nav-link" data-i18n="nav.workflows">Workflows</a>
+        <a href="#converter" class="nav-link" data-i18n="nav.converter">Converter</a>
+        <a href="#download" class="nav-link" data-i18n="nav.platforms">Platforms</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
         <a href="support.html" class="nav-link" data-i18n="nav.support">Support</a>
       </nav>
 
-      <div class="header-controls">
-        <button
-          type="button"
-          class="control-btn lang-toggle-btn"
-          aria-label="Switch language to Arabic"
-        >
+      <div class="nav-controls">
+        <button type="button" class="lang-toggle-btn" aria-label="Switch language">
           <span class="lang-opt-ar">العربية</span>
           <span class="lang-sep" aria-hidden="true">/</span>
           <span class="lang-opt-en is-current">EN</span>
@@ -121,204 +118,263 @@
         <button
           type="button"
           id="theme-toggle-btn"
-          class="control-btn theme-toggle-btn"
-          aria-label="Switch to dark theme"
-          aria-pressed="true"
+          class="theme-toggle-btn"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
         >
-          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m6.34 17.66-1.41 1.41" />
-            <path d="m19.07 4.93-1.41 1.41" />
-          </svg>
-          <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
+          <span class="theme-seg theme-seg--sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </span>
+          <span class="theme-seg theme-seg--moon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.35 15.35A9 9 0 1 1 8.65 3.65a7 7 0 0 0 11.7 11.7z" />
+            </svg>
+          </span>
         </button>
 
-        <a href="#download" class="btn btn--primary btn--compact header-cta" data-i18n="nav.cta">Download</a>
+        <a href="#download" class="btn btn-secondary nav-cta">
+          <span data-i18n="nav.cta">Get the app</span>
+          <span class="dir-arrow" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </a>
 
         <button
           type="button"
           id="mobile-menu-btn"
-          class="control-btn mobile-menu-btn"
+          class="mobile-menu-btn"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           data-i18n-aria="nav.menuLabel"
           aria-label="Toggle navigation menu"
         >
-          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="18" y1="6" x2="6" y2="18" />
-          </svg>
+          <span class="menu-bars" aria-hidden="true">
+            <span class="menu-bar menu-bar--top"></span>
+            <span class="menu-bar menu-bar--mid"></span>
+            <span class="menu-bar menu-bar--bot"></span>
+          </span>
         </button>
       </div>
     </div>
-
-    <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
-      <div class="wrap mobile-drawer-inner" data-lang-animate>
-        <a href="#interface" class="mobile-drawer-link" data-i18n="nav.interface">Interface</a>
-        <a href="#features" class="mobile-drawer-link" data-i18n="nav.features">Features</a>
-        <a href="#compare" class="mobile-drawer-link" data-i18n="nav.compare">Compare</a>
-        <a href="#download" class="mobile-drawer-link" data-i18n="nav.download">Download</a>
-        <a href="#faq" class="mobile-drawer-link" data-i18n="nav.faq">FAQ</a>
-        <a href="support.html" class="mobile-drawer-link" data-i18n="nav.support">Support</a>
-        <a href="#download" class="btn btn--primary btn--full mobile-drawer-cta" data-i18n="nav.cta">Download</a>
-      </div>
-    </nav>
   </header>
+
+  <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-links" data-lang-animate>
+      <a href="#workflows" class="mobile-drawer-link" data-i18n="nav.workflows">Workflows</a>
+      <a href="#converter" class="mobile-drawer-link" data-i18n="nav.converter">Converter</a>
+      <a href="#download" class="mobile-drawer-link" data-i18n="nav.platforms">Platforms</a>
+      <a href="#faq" class="mobile-drawer-link" data-i18n="nav.faq">FAQ</a>
+      <a href="support.html" class="mobile-drawer-link" data-i18n="nav.support">Support</a>
+    </div>
+    <a href="#download" class="btn btn-primary btn-full" data-i18n="nav.cta">Get the app</a>
+  </nav>
 
   <main id="main-content" data-lang-animate>
     <!-- ===================================================================
-         2. AUTO-DETECTING ASYMMETRIC SPLIT HERO
+         2. MONUMENTAL EDITORIAL HERO (FIGMA 2:4)
          =================================================================== -->
-    <section class="hero" aria-label="El_Coder Downloader Overview">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="hero-release-row">
-            <span class="hero-release-meta">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span data-i18n="hero.eyebrow">Latest Official Release</span>
-              <span class="version-tag" data-slot="latest-version" dir="ltr">v1.3</span>
-            </span>
-            <span class="hero-sep" aria-hidden="true">|</span>
-            <button type="button" class="text-link" data-open-changelog="auto">
+    <section id="top" class="hero">
+      <div class="wrap">
+        <div class="hero-index">
+          <span class="mono-label" data-i18n="hero.indexLeft">EL_CODER DOWNLOADER  /  NATIVE MEDIA TOOL</span>
+          <div class="hero-index-end">
+            <span class="mono-label" data-i18n="hero.indexRight">WINDOWS DESKTOP  +  ANDROID</span>
+            <button type="button" class="whats-new-link mono-label" data-open-changelog="auto">
+              <span data-slot="latest-version" dir="ltr">v1.3</span>
+              <span aria-hidden="true">·</span>
               <span data-i18n="hero.whatsNew">What's New</span>
-              <span class="dir-arrow mono" aria-hidden="true">&rarr;</span>
+              <span class="dir-arrow" aria-hidden="true">&rarr;</span>
             </button>
-          </div>
-
-          <div
-            id="hero-platform-switcher"
-            class="segmented-control hero-platform-switcher"
-            role="tablist"
-            data-i18n-aria="hero.platformSwitcherAria"
-            aria-label="Select platform edition"
-          >
-            <button
-              type="button"
-              class="segmented-btn hero-platform-btn is-active"
-              role="tab"
-              aria-selected="true"
-              data-hero-platform="windows"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="12" rx="1.5" />
-                <line x1="8" y1="20" x2="16" y2="20" />
-                <line x1="12" y1="16" x2="12" y2="20" />
-              </svg>
-              <span data-i18n="hero.platformWindows">Windows</span>
-            </button>
-            <button
-              type="button"
-              class="segmented-btn hero-platform-btn"
-              role="tab"
-              aria-selected="false"
-              data-hero-platform="android"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-                <line x1="10" y1="18" x2="14" y2="18" />
-              </svg>
-              <span data-i18n="hero.platformAndroid">Android</span>
-            </button>
-          </div>
-
-          <h1 class="hero-title">
-            <span data-i18n="hero.headlineLine1">Fast Media Downloading &amp;</span>
-            <span data-i18n="hero.headlineLine2">Format Conversion. Zero Clutter.</span>
-          </h1>
-
-          <p class="hero-lead" data-i18n="hero.subheadline">
-            Fast video &amp; playlist downloads with local 11-format conversion on Windows &amp; Android.
-          </p>
-
-          <div class="hero-actions">
-            <a id="hero-primary-cta" href="#download" class="btn btn--primary" data-download-action="hero">
-              <svg id="hero-icon-windows" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <svg id="hero-icon-android" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span id="hero-primary-label">Download for Windows (.exe)</span>
-            </a>
-
-            <a href="#interface" class="btn btn--secondary" data-i18n="hero.secondaryExplore">
-              Explore workflow
-            </a>
-          </div>
-
-          <div id="hero-primary-meta" class="hero-meta-line">
-            <span class="mono" dir="ltr">v1.3</span>
-            <span aria-hidden="true">&middot;</span>
-            <span class="mono" dir="ltr">48.2 MB</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>Windows 10/11</span>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div id="hero-frame" class="hero-frame is-windows-view">
-            <div class="hero-frame-bar">
-              <span id="hero-frame-caption" class="hero-frame-caption" data-i18n="hero.previewWindowsMeta">
-                Windows Desktop · Format &amp; Quality
-              </span>
-              <span id="hero-frame-version" class="version-tag" dir="ltr">v1.3</span>
+        <div class="hero-intro">
+          <div class="hero-headline-col">
+            <h1 class="hero-title">
+              <span data-i18n="hero.headlineLine1">Download.</span><br />
+              <span data-i18n="hero.headlineLine2">Convert. Keep.</span>
+            </h1>
+          </div>
+
+          <div class="hero-desc-col">
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Save media in the quality you choose. Convert it on your device with support for 11 formats.
+            </p>
+
+            <div class="hero-actions">
+              <a id="hero-primary-cta" href="#download" class="btn btn-primary" data-download-action="hero">
+                <span id="hero-primary-label">Get for Windows</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </a>
+
+              <a id="hero-secondary-cta" href="#download" class="btn btn-secondary">
+                <span id="hero-secondary-label">Android</span>
+                <span class="dir-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </span>
+              </a>
             </div>
 
-            <div class="hero-frame-stage">
-              <div id="hero-preview-desktop" class="hero-preview-desktop">
+            <div id="hero-primary-meta" class="hero-meta-row mono-label">
+              <span dir="ltr">v1.3</span>
+              <span aria-hidden="true">·</span>
+              <span dir="ltr">48.2 MB</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="hero.metaTail">NATIVE APPS  /  LOCAL CONVERSION</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FIG. 01: Framed Windows Desktop Product Showcase -->
+        <div class="product-frame">
+          <div class="product-frame-bar product-frame-bar--top">
+            <span class="active-view-label mono-label">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.fig1Header">WINDOWS  /  VIDEO DOWNLOADER</span>
+            </span>
+            <span class="mono-label" data-i18n="hero.fig1Num">FIG. 01  ·  DESKTOP</span>
+          </div>
+
+          <div class="hero-mount">
+            <div class="app-window app-window--hero">
+              <picture>
+                <source srcset="assets/desktop-main.webp" type="image/webp" />
                 <img
-                  src="assets/desktop-qualities.webp"
-                  data-base-src="assets/desktop-qualities.webp"
-                  alt="El_Coder Downloader Windows format and quality selector"
-                  data-i18n-alt="hero.desktopQualitiesAlt"
-                  data-fallback-target="hero-desktop-fallback"
-                  width="1856"
+                  src="assets/desktop-main.jpg"
+                  alt="El_Coder Downloader Windows desktop main interface"
+                  data-i18n-alt="hero.desktopAlt"
+                  class="app-window-img app-window-img--main"
+                  width="1862"
                   height="1077"
                   decoding="async"
                   fetchpriority="high"
                 />
-                <div id="hero-desktop-fallback" class="img-fallback" hidden>
-                  <span data-i18n="hero.fallbackMissing">Preview image unavailable</span>
-                  <span class="img-fallback-path">assets/desktop-qualities.webp</span>
-                </div>
-              </div>
+              </picture>
+            </div>
+          </div>
 
-              <div id="hero-preview-android" class="hero-preview-android" hidden>
-                <div class="phone-bezel">
-                  <div class="phone-screen">
+          <div class="product-frame-bar product-frame-bar--bot">
+            <span class="mono-label" data-i18n="hero.fig1Caption">01 / PASTE A LINK TO PREVIEW THE MEDIA</span>
+            <span class="mono-label" data-i18n="hero.fig1Right">EL_CODER  /  DESKTOP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. PRODUCT FACTS STRIP (FIGMA 2:5)
+         =================================================================== -->
+    <section class="facts-strip" aria-label="Product overview">
+      <div class="wrap">
+        <div class="facts-grid">
+          <div class="fact-item">
+            <span class="fact-num mono-label">01</span>
+            <span class="fact-text" data-i18n="facts.f1">Windows Desktop</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-num mono-label">02</span>
+            <span class="fact-text" data-i18n="facts.f2">Android</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-num mono-label">11</span>
+            <span class="fact-text" data-i18n="facts.f3">Conversion formats</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-num mono-label">EN / AR</span>
+            <span class="fact-text" data-i18n="facts.f4">English + العربية</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. SPREAD 01 — FORMAT & QUALITY (FIGMA 2:6)
+         =================================================================== -->
+    <section id="workflows" class="spread-section spread-section--first">
+      <div class="wrap">
+        <div class="spread-grid">
+          <div class="spread-copy">
+            <span class="mono-label" data-i18n="spreads.s1Kicker">01  /  FORMAT &amp; QUALITY</span>
+            <h2 class="spread-title">
+              <span data-i18n="spreads.s1TitleLine1">Choose the</span><br />
+              <span data-i18n="spreads.s1TitleLine2">quality.</span>
+            </h2>
+            <p class="spread-desc" data-i18n="spreads.s1Desc">
+              Preview the media, then pick the format and resolution before you start the download.
+            </p>
+            <div class="spread-details">
+              <div class="spread-detail-row">
+                <span class="mono-label">01</span>
+                <span class="spread-detail-text" data-i18n="spreads.s1Point1">Preview from a link or full playlist</span>
+              </div>
+              <div class="spread-detail-row">
+                <span class="mono-label">02</span>
+                <span class="spread-detail-text" data-i18n="spreads.s1Point2">144p to 4K with exact file sizes upfront</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-frame">
+            <div class="product-frame-bar product-frame-bar--top">
+              <span class="mono-label" style="color:var(--text-secondary);" data-i18n="spreads.s1FigTitle">FORMAT SELECTOR</span>
+              <span class="mono-label" data-i18n="spreads.s1FigNum">FIG. 02  /  DUAL PLATFORM</span>
+            </div>
+            <div class="dual-mount">
+              <div class="capture-desktop">
+                <div class="app-window app-window--qualities">
+                  <picture>
+                    <source srcset="assets/desktop-qualities.webp" type="image/webp" />
                     <img
-                      src="assets/mobile-qualities.webp"
-                      data-base-src="assets/mobile-qualities.webp"
-                      alt="El_Coder Downloader Android format and quality selector"
-                      data-i18n-alt="hero.mobileFrameAlt"
-                      data-fallback-target="hero-mobile-fallback"
-                      width="900"
-                      height="1760"
+                      src="assets/desktop-qualities.jpg"
+                      alt="El_Coder Windows format and quality selector"
+                      data-i18n-alt="spreads.s1DesktopAlt"
+                      class="app-window-img app-window-img--qualities"
+                      width="1856"
+                      height="1077"
+                      loading="lazy"
                       decoding="async"
                     />
-                    <div id="hero-mobile-fallback" class="img-fallback" hidden>
-                      <span data-i18n="hero.fallbackMissing">Preview image unavailable</span>
-                      <span class="img-fallback-path">assets/mobile-qualities.webp</span>
-                    </div>
-                  </div>
+                  </picture>
                 </div>
+                <span class="mono-label capture-caption" data-i18n="spreads.capDesktop">A  /  WINDOWS DESKTOP</span>
+              </div>
+
+              <div class="capture-android">
+                <div class="phone-window">
+                  <picture>
+                    <source srcset="assets/mobile-qualities.webp" type="image/webp" />
+                    <img
+                      src="assets/mobile-qualities.jpg"
+                      alt="El_Coder Android format and quality selector"
+                      data-i18n-alt="spreads.s1AndroidAlt"
+                      width="900"
+                      height="1760"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+                <span class="mono-label capture-caption" data-i18n="spreads.capAndroid">B  /  ANDROID</span>
               </div>
             </div>
           </div>
@@ -327,931 +383,517 @@
     </section>
 
     <!-- ===================================================================
-         3. FULL-WIDTH TECHNICAL TRUST STRIP (4-CELL HAIRLINE TELEMETRY BAR)
+         5. SPREAD 02 — DOWNLOAD QUEUE (FIGMA 2:7 — REVERSED)
          =================================================================== -->
-    <section class="trust-strip" aria-label="Technical Specifications">
-      <div class="wrap trust-grid">
-        <div class="trust-cell">
-          <div class="trust-meta">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span dir="ltr"><span data-slot="win-version">v1.3</span> / <span data-slot="android-version">v1.0</span></span>
-            <span>&middot;</span>
-            <span data-i18n="specs.labelPlatforms">Windows &amp; Android</span>
-          </div>
-          <h2 class="trust-title" data-i18n="specs.s1Title">Exact Resolutions</h2>
-          <p class="trust-desc" data-i18n="specs.s1Desc">
-            144p to 4K with file sizes before download
-          </p>
-        </div>
-
-        <div class="trust-cell">
-          <div class="trust-meta">
-            <span data-i18n="specs.labelFormats">Offline converter</span>
-          </div>
-          <h2 class="trust-title" data-i18n="specs.s2Title">11 Built-in Formats</h2>
-          <p class="trust-desc trust-desc--mono" dir="ltr" data-i18n="specs.s2Desc">
-            MP4, MKV, AVI, MOV, WEBM, MP3, M4A, WAV, AAC, FLAC, OGG
-          </p>
-        </div>
-
-        <div class="trust-cell">
-          <div class="trust-meta">
-            <span data-i18n="specs.labelRelease">Official release</span>
-          </div>
-          <h2 class="trust-title" data-i18n="specs.s3Title">Full Playlist Support</h2>
-          <p class="trust-desc" data-i18n="specs.s3Desc">
-            Queue and download full playlists in one pass
-          </p>
-        </div>
-
-        <div class="trust-cell">
-          <div class="trust-meta">
-            <span data-i18n="specs.labelRuntime">Native utility</span>
-          </div>
-          <h2 class="trust-title" data-i18n="specs.s4Title">Local &amp; Clean</h2>
-          <p class="trust-desc" data-i18n="specs.s4Desc">
-            Runs natively on your device — zero ads
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         4. INTERACTIVE 4-STEP WORKFLOW STAGE
-         =================================================================== -->
-    <section id="interface" class="section">
+    <section class="spread-section">
       <div class="wrap">
-        <div class="section-head section-head--split reveal">
-          <div class="section-head-copy">
-            <h2 class="section-title" data-i18n="showcase.title">
-              Clean workflow on desktop and mobile.
+        <div class="spread-grid spread-grid--reversed">
+          <div class="product-frame">
+            <div class="product-frame-bar product-frame-bar--top">
+              <span class="mono-label" style="color:var(--text-secondary);" data-i18n="spreads.s2FigTitle">DOWNLOAD QUEUE</span>
+              <span class="mono-label" data-i18n="spreads.s2FigNum">FIG. 03  /  DUAL PLATFORM</span>
+            </div>
+            <div class="dual-mount">
+              <div class="capture-desktop">
+                <div class="app-window app-window--queue">
+                  <picture>
+                    <source srcset="assets/desktop-queue.webp" type="image/webp" />
+                    <img
+                      src="assets/desktop-queue.jpg"
+                      alt="El_Coder Windows live download queue"
+                      data-i18n-alt="spreads.s2DesktopAlt"
+                      class="app-window-img app-window-img--queue"
+                      width="1863"
+                      height="1078"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+                <span class="mono-label capture-caption" data-i18n="spreads.capDesktop">A  /  WINDOWS DESKTOP</span>
+              </div>
+
+              <div class="capture-android">
+                <div class="phone-window">
+                  <picture>
+                    <source srcset="assets/mobile-queue.webp" type="image/webp" />
+                    <img
+                      src="assets/mobile-queue.jpg"
+                      alt="El_Coder Android live download queue and history"
+                      data-i18n-alt="spreads.s2AndroidAlt"
+                      width="900"
+                      height="1749"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+                <span class="mono-label capture-caption" data-i18n="spreads.capAndroid">B  /  ANDROID</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spread-copy">
+            <span class="mono-label" data-i18n="spreads.s2Kicker">02  /  DOWNLOAD QUEUE</span>
+            <h2 class="spread-title">
+              <span data-i18n="spreads.s2TitleLine1">Follow every</span><br />
+              <span data-i18n="spreads.s2TitleLine2">download.</span>
             </h2>
-            <p class="section-lead" data-i18n="showcase.subtitle">
-              Preview the native Windows and Android screens step by step.
+            <p class="spread-desc" data-i18n="spreads.s2Desc">
+              See what's downloading at a glance. On Android, the queue also puts download history within reach.
             </p>
-          </div>
-
-          <div
-            id="platform-switcher"
-            class="segmented-control"
-            role="tablist"
-            aria-label="Platform Switcher"
-          >
-            <button
-              type="button"
-              class="segmented-btn platform-switch-btn is-active"
-              role="tab"
-              aria-selected="true"
-              data-platform="windows"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="12" rx="1.5" />
-                <line x1="8" y1="20" x2="16" y2="20" />
-                <line x1="12" y1="16" x2="12" y2="20" />
-              </svg>
-              <span data-i18n="showcase.platformWindows">Windows Desktop</span>
-            </button>
-            <button
-              type="button"
-              class="segmented-btn platform-switch-btn"
-              role="tab"
-              aria-selected="false"
-              data-platform="android"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-                <line x1="10" y1="18" x2="14" y2="18" />
-              </svg>
-              <span data-i18n="showcase.platformAndroid">Android App</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="workflow-layout">
-          <div
-            id="workflow-step-rail"
-            class="step-rail"
-            role="tablist"
-            data-i18n-aria="showcase.stepRailAria"
-            aria-label="Application workflow steps"
-          >
-            <button type="button" class="step-btn is-active" role="tab" aria-selected="true" data-step-index="0">
-              <span class="step-num" dir="ltr">01</span>
-              <span class="step-body">
-                <span class="step-title">Main Workspace &amp; Link Fetching</span>
-                <span class="step-desc">Paste any video or playlist link for instant metadata.</span>
-                <span class="step-meta">URL input · Instant fetch</span>
-              </span>
-            </button>
-            <button type="button" class="step-btn" role="tab" aria-selected="false" data-step-index="1">
-              <span class="step-num" dir="ltr">02</span>
-              <span class="step-body">
-                <span class="step-title">Real Qualities &amp; Exact File Sizes</span>
-                <span class="step-desc">Pick exact resolutions with upfront file sizes in MB.</span>
-                <span class="step-meta">144p–4K · Upfront MB</span>
-              </span>
-            </button>
-            <button type="button" class="step-btn" role="tab" aria-selected="false" data-step-index="2">
-              <span class="step-num" dir="ltr">03</span>
-              <span class="step-body">
-                <span class="step-title">Active Queue, Live Speed &amp; History</span>
-                <span class="step-desc">Monitor progress, transfer speed, and ETA in real time.</span>
-                <span class="step-meta">Multi-stream · Live ETA</span>
-              </span>
-            </button>
-            <button type="button" class="step-btn" role="tab" aria-selected="false" data-step-index="3">
-              <span class="step-num" dir="ltr">04</span>
-              <span class="step-body">
-                <span class="step-title">Built-in Format Converter</span>
-                <span class="step-desc">Drop local files to convert offline across 11 formats.</span>
-                <span class="step-meta">11 formats · 100% offline</span>
-              </span>
-            </button>
-          </div>
-
-          <div id="showcase-stage" class="workflow-stage is-desktop-view">
-            <div class="workflow-stage-bar">
-              <span id="showcase-stage-label" class="workflow-stage-label">
-                Windows Desktop · Main Workspace &amp; Link Fetching
-              </span>
-              <span id="showcase-step-counter" class="workflow-stage-counter" dir="ltr">01 / 04</span>
-            </div>
-
-            <div class="workflow-viewport">
-              <div id="showcase-image-shell" class="workflow-image-shell">
-                <img
-                  id="showcase-image"
-                  src="assets/desktop-main.webp"
-                  data-base-src="assets/desktop-main.webp"
-                  alt="El_Coder Windows Downloader main URL screen"
-                  class="workflow-img is-loaded"
-                  width="1862"
-                  height="1077"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div id="showcase-fallback" class="img-fallback" hidden>
-                  <span data-i18n="hero.fallbackMissing">Preview image unavailable</span>
-                  <span id="showcase-fallback-path" class="img-fallback-path">assets/desktop-main.webp</span>
-                </div>
+            <div class="spread-details">
+              <div class="spread-detail-row">
+                <span class="mono-label">01</span>
+                <span class="spread-detail-text" data-i18n="spreads.s2Point1">See active download progress, speed, and ETA</span>
+              </div>
+              <div class="spread-detail-row">
+                <span class="mono-label">02</span>
+                <span class="spread-detail-text" data-i18n="spreads.s2Point2">Local download history with .xlsx export</span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <p id="showcase-caption" class="workflow-stage-footer">
-              Paste any video or playlist link for instant metadata.
+    <!-- ===================================================================
+         6. SPREAD 03 — LOCAL CONVERTER (FIGMA 2:8)
+         =================================================================== -->
+    <section id="converter" class="spread-section">
+      <div class="wrap">
+        <div class="spread-grid">
+          <div class="spread-copy">
+            <span class="mono-label" data-i18n="spreads.s3Kicker">03  /  LOCAL CONVERTER</span>
+            <h2 class="spread-title">
+              <span data-i18n="spreads.s3TitleLine1">Convert it</span><br />
+              <span data-i18n="spreads.s3TitleLine2">on-device.</span>
+            </h2>
+            <p class="spread-desc" data-i18n="spreads.s3Desc">
+              Pick a file you already have and convert it locally. The converter supports 11 formats without an upload step.
             </p>
+            <div class="spread-details">
+              <div class="spread-detail-row">
+                <span class="mono-label">01</span>
+                <span class="spread-detail-text" data-i18n="spreads.s3Point1">Convert local media files offline — zero ads</span>
+              </div>
+              <div class="spread-detail-row">
+                <span class="mono-label">02</span>
+                <span class="spread-detail-text spread-detail-text--mono" data-i18n="spreads.s3Point2">MP4, MKV, AVI, MOV, WEBM, MP3, M4A, WAV, AAC, FLAC, OGG</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-frame">
+            <div class="product-frame-bar product-frame-bar--top">
+              <span class="mono-label" style="color:var(--text-secondary);" data-i18n="spreads.s3FigTitle">FORMAT CONVERTER</span>
+              <span class="mono-label" data-i18n="spreads.s3FigNum">FIG. 04  /  DUAL PLATFORM</span>
+            </div>
+            <div class="dual-mount">
+              <div class="capture-desktop">
+                <div class="app-window app-window--converter">
+                  <picture>
+                    <source srcset="assets/desktop-converter.webp" type="image/webp" />
+                    <img
+                      src="assets/desktop-converter.jpg"
+                      alt="El_Coder Windows offline format converter"
+                      data-i18n-alt="spreads.s3DesktopAlt"
+                      class="app-window-img app-window-img--converter"
+                      width="1842"
+                      height="1075"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+                <span class="mono-label capture-caption" data-i18n="spreads.capDesktop">A  /  WINDOWS DESKTOP</span>
+              </div>
+
+              <div class="capture-android">
+                <div class="phone-window">
+                  <picture>
+                    <source srcset="assets/mobile-converter.webp" type="image/webp" />
+                    <img
+                      src="assets/mobile-converter.jpg"
+                      alt="El_Coder Android offline format converter"
+                      data-i18n-alt="spreads.s3AndroidAlt"
+                      width="900"
+                      height="1776"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                </div>
+                <span class="mono-label capture-caption" data-i18n="spreads.capAndroid">B  /  ANDROID</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         5. ASYMMETRIC SWISS / BENTO CAPABILITIES GRID
+         7. PLATFORM DOWNLOADS (FIGMA 2:9 + LIVE METADATA & ESSENTIAL NOTICES)
          =================================================================== -->
-    <section id="features" class="section section--bordered">
+    <section id="download" class="downloads-section">
       <div class="wrap">
-        <div class="section-head reveal">
-          <h2 class="section-title" data-i18n="features.title">
-            Engineered for precision control.
-          </h2>
-          <p class="section-lead" data-i18n="features.lead">
-            Every screen shows exact resolutions, file sizes, transfer telemetry, and offline conversion controls with zero clutter.
-          </p>
+        <div class="section-rule" aria-hidden="true"></div>
+
+        <div class="downloads-header">
+          <div class="downloads-title-col">
+            <span class="mono-label" data-i18n="downloads.kicker">04  /  DOWNLOADS</span>
+            <h2 class="downloads-title" data-i18n="downloads.title">Get El_Coder.</h2>
+          </div>
+
+          <div class="downloads-sub-col">
+            <p class="downloads-sub" data-i18n="downloads.subtitle">
+              Native apps for Windows Desktop and Android.
+            </p>
+            <div class="downloads-sub-meta">
+              <span class="mono-label">ENGLISH / العربية</span>
+              <button type="button" class="whats-new-link mono-label" data-open-changelog="auto">
+                <span data-i18n="hero.whatsNew">What's New</span>
+                <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="bento-ledger">
-          <!-- Cell 1 (Wide 7 cols): Exact Quality & Size Preview -->
-          <article class="bento-cell bento-span-7">
-            <div class="bento-head">
-              <div class="bento-tag-row">
-                <span class="bento-icon-label">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="4" y1="6" x2="20" y2="6" />
-                    <line x1="4" y1="12" x2="20" y2="12" />
-                    <line x1="4" y1="18" x2="20" y2="18" />
-                    <circle cx="9" cy="6" r="2" fill="var(--bg-surface)" />
-                    <circle cx="15" cy="12" r="2" fill="var(--bg-surface)" />
-                    <circle cx="11" cy="18" r="2" fill="var(--bg-surface)" />
-                  </svg>
-                  <span data-i18n="features.c1Eyebrow">Stream selection</span>
-                </span>
-              </div>
-              <h3 class="bento-title" data-i18n="features.c1Title">Exact Quality &amp; Size Preview</h3>
-              <p class="bento-desc" data-i18n="features.c1Desc">
-                See every available resolution with its exact MB size upfront.
-              </p>
-            </div>
-
-            <div class="quality-matrix" aria-label="Sample stream resolutions">
-              <div class="quality-tile">
-                <strong dir="ltr">4K</strong>
-                <span dir="ltr">421.1 MB</span>
-              </div>
-              <div class="quality-tile is-selected">
-                <strong dir="ltr">1080p</strong>
-                <span dir="ltr">174.5 MB</span>
-              </div>
-              <div class="quality-tile">
-                <strong dir="ltr">720p</strong>
-                <span dir="ltr">32.7 MB</span>
-              </div>
-              <div class="quality-tile">
-                <strong dir="ltr">480p</strong>
-                <span dir="ltr">10.2 MB</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cell 2 (5 cols): High-Speed Live Queue -->
-          <article class="bento-cell bento-span-5">
-            <div class="bento-head">
-              <div class="bento-tag-row">
-                <span class="bento-icon-label">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                  </svg>
-                  <span data-i18n="features.c2Meta">Multi-stream</span>
-                </span>
-                <span class="queue-count" aria-label="1 active download">1</span>
-              </div>
-              <h3 class="bento-title" data-i18n="features.c2Title">High-Speed Live Queue</h3>
-              <p class="bento-desc" data-i18n="features.c2Desc">
-                Multi-stream downloads with live speed, ETA, and background transfers.
-              </p>
-            </div>
-
-            <div class="queue-ledger">
-              <div class="queue-top">
-                <span class="queue-status">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span data-i18n="features.c2Active">Active</span>
-                </span>
-                <span class="mono" dir="ltr">60%</span>
-              </div>
-              <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Sample active download progress">
-                <div class="progress-fill"></div>
-              </div>
-              <div class="queue-stats">
-                <span class="mono" dir="ltr">2.2 MB/s · ETA 00:21</span>
-                <span data-i18n="features.c2Meta">Multi-stream</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cell 3 (5 cols): Playlist Batch Downloading -->
-          <article class="bento-cell bento-span-5">
-            <div class="bento-head">
-              <div class="bento-tag-row">
-                <span class="bento-icon-label">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="4" y1="6" x2="15" y2="6" />
-                    <line x1="4" y1="12" x2="15" y2="12" />
-                    <line x1="4" y1="18" x2="11" y2="18" />
-                    <polygon points="16 14 21 17 16 20 16 14" />
-                  </svg>
-                  <span dir="ltr">Batch</span>
-                </span>
-              </div>
-              <h3 class="bento-title" data-i18n="features.c3Title">Playlist Batch Downloading</h3>
-              <p class="bento-desc" data-i18n="features.c3Desc">
-                Fetch full playlists and queue multiple items in one click.
-              </p>
-            </div>
-
-            <div class="playlist-ledger">
-              <div class="playlist-row">
-                <span class="playlist-track">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                  <span data-i18n="features.c3Track1">01. Intro_Lecture</span>
-                </span>
-                <span class="playlist-meta" dir="ltr">1080p · 32.7 MB</span>
-              </div>
-              <div class="playlist-row">
-                <span class="playlist-track">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                  <span data-i18n="features.c3Track2">02. Core_Architecture</span>
-                </span>
-                <span class="playlist-meta" dir="ltr">1080p · 44.1 MB</span>
-              </div>
-              <div class="playlist-row">
-                <span class="playlist-track">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                  <span data-i18n="features.c3Track3">03. Live_Demo</span>
-                </span>
-                <span class="playlist-meta" dir="ltr">720p · 18.4 MB</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cell 4 (Wide 7 cols): Built-in Format Converter -->
-          <article class="bento-cell bento-span-7">
-            <div class="bento-head">
-              <div class="bento-tag-row">
-                <span class="bento-icon-label">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M17 2l4 4-4 4" />
-                    <path d="M3 11V9a4 4 0 0 1 4-4h14" />
-                    <path d="M7 22l-4-4 4-4" />
-                    <path d="M21 13v2a4 4 0 0 1-4 4H3" />
-                  </svg>
-                  <span data-i18n="features.c4Eyebrow">Local transcoding</span>
-                </span>
-                <span class="mono" style="font-size:12px;" dir="ltr">11</span>
-              </div>
-              <h3 class="bento-title" data-i18n="features.c4Title">Built-in Format Converter</h3>
-              <p class="bento-desc" data-i18n="features.c4Desc">
-                Convert video and audio offline across 11 formats with zero uploads.
-              </p>
-            </div>
-
-            <div class="format-groups" aria-label="Supported conversion formats">
-              <div class="format-group-row">
-                <span class="format-group-label" data-i18n="features.videoLabel">Video</span>
-                <div class="format-list" dir="ltr">
-                  <span class="format-tag">MP4</span>
-                  <span class="format-tag">MKV</span>
-                  <span class="format-tag">AVI</span>
-                  <span class="format-tag">MOV</span>
-                  <span class="format-tag">WEBM</span>
-                </div>
-              </div>
-              <div class="format-group-row">
-                <span class="format-group-label" data-i18n="features.audioLabel">Audio</span>
-                <div class="format-list" dir="ltr">
-                  <span class="format-tag">MP3</span>
-                  <span class="format-tag">M4A</span>
-                  <span class="format-tag">WAV</span>
-                  <span class="format-tag">AAC</span>
-                  <span class="format-tag">FLAC</span>
-                  <span class="format-tag">OGG</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cell 5 (6 cols): History & Excel Export -->
-          <article class="bento-cell bento-span-6">
-            <div class="bento-head">
-              <div class="bento-tag-row">
-                <span class="bento-icon-label">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <line x1="3" y1="9" x2="21" y2="9" />
-                    <line x1="3" y1="15" x2="21" y2="15" />
-                    <line x1="9" y1="3" x2="9" y2="21" />
-                  </svg>
-                  <span dir="ltr">.xlsx</span>
-                </span>
-              </div>
-              <h3 class="bento-title" data-i18n="features.c5Title">History &amp; Excel Export</h3>
-              <p class="bento-desc" data-i18n="features.c5Desc">
-                Track downloaded totals locally and export history to .xlsx anytime.
-              </p>
-            </div>
-
-            <div class="history-strip">
-              <div class="history-figures">
-                <span data-i18n="features.c5Total">Total Downloaded:</span>
-                <strong dir="ltr">963.2 MB</strong>
-                <span aria-hidden="true">&middot;</span>
-                <span data-i18n="features.c5Files">14 files</span>
-              </div>
-              <span class="inline-badge" data-i18n="features.c5Export">Export (.xlsx)</span>
-            </div>
-          </article>
-
-          <!-- Cell 6 (6 cols): Bilingual AR / EN & Themes -->
-          <article class="bento-cell bento-span-6">
-            <div class="bento-head">
-              <div class="bento-tag-row">
-                <span class="bento-icon-label">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m5 8 6 6" />
-                    <path d="m4 14 6-6 2-3" />
-                    <path d="M2 5h12" />
-                    <path d="M7 2h1" />
-                    <path d="m22 22-5-10-5 10" />
-                    <path d="M14 18h6" />
-                  </svg>
-                  <span dir="ltr">RTL / LTR</span>
-                </span>
-              </div>
-              <h3 class="bento-title" data-i18n="features.c6Title">Bilingual AR / EN &amp; Themes</h3>
-              <p class="bento-desc" data-i18n="features.c6Desc">
-                Native Arabic (RTL) and English (LTR) with Light and Dark modes.
-              </p>
-            </div>
-
-            <div class="bilingual-strip">
-              <div class="bilingual-pair">
-                <span class="inline-badge"><span style="font-family:var(--font-sans-ar);">العربية</span> / <span dir="ltr">EN</span></span>
-                <span class="arabic-specimen" dir="rtl" data-i18n="features.c6SampleArabic">محمّل الفيديوهات</span>
-              </div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         6. WINDOWS VS. ANDROID COMPARISON MATRIX & SPEC LEDGER
-         =================================================================== -->
-    <section id="compare" class="section section--bordered">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <h2 class="section-title" data-i18n="compare.title">
-            Windows Desktop vs. Android App
-          </h2>
-          <p class="section-lead" data-i18n="compare.lead">
-            Both editions share the same monochrome workflow, offline 11-format converter, and zero-ad local architecture.
-          </p>
-        </div>
-
-        <div class="compare-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="compare.colSpec">Specification</th>
-                <th scope="col">
-                  <span class="compare-col-head">
-                    <span data-i18n="compare.colWindows">Windows Desktop</span>
-                    <span class="version-tag" data-slot="win-version" dir="ltr">v1.3</span>
-                  </span>
-                </th>
-                <th scope="col">
-                  <span class="compare-col-head">
-                    <span data-i18n="compare.colAndroid">Android App</span>
-                    <span class="version-tag" data-slot="android-version" dir="ltr">v1.0</span>
-                  </span>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="compare-tbody">
-              <tr>
-                <th scope="row">System requirement</th>
-                <td data-label="Windows Desktop">Windows 10 / 11 (64-bit)</td>
-                <td data-label="Android App">Android 8.0+ (No root required)</td>
-              </tr>
-              <tr>
-                <th scope="row">Package format</th>
-                <td data-label="Windows Desktop">64-bit Installer (.exe)</td>
-                <td data-label="Android App">Universal APK (.apk)</td>
-              </tr>
-              <tr>
-                <th scope="row">Resolutions &amp; playlists</th>
-                <td data-label="Windows Desktop">144p to 4K with upfront MB sizes &amp; full playlists</td>
-                <td data-label="Android App">144p to 4K with upfront MB sizes &amp; full playlists</td>
-              </tr>
-              <tr>
-                <th scope="row">Offline converter (11 formats)</th>
-                <td data-label="Windows Desktop">Drag &amp; drop local files (MP4, MKV, AVI, MOV, WEBM, MP3, M4A, WAV, AAC, FLAC, OGG)</td>
-                <td data-label="Android App">Pick from App Library or phone storage (same 11 formats)</td>
-              </tr>
-              <tr>
-                <th scope="row">Queue &amp; telemetry</th>
-                <td data-label="Windows Desktop">Multi-stream progress bar, live MB/s speed, and ETA</td>
-                <td data-label="Android App">Background queue with live speed, ETA, and active badge</td>
-              </tr>
-              <tr>
-                <th scope="row">History &amp; Excel export</th>
-                <td data-label="Windows Desktop">Local totals, history ledger, and .xlsx export</td>
-                <td data-label="Android App">Local history, .xlsx export, and one-tap permanent delete</td>
-              </tr>
-              <tr>
-                <th scope="row">Language &amp; appearance</th>
-                <td data-label="Windows Desktop">Arabic (RTL) &amp; English (LTR) · Light &amp; Dark themes</td>
-                <td data-label="Android App">Arabic (RTL) &amp; English (LTR) · Light &amp; Dark themes</td>
-              </tr>
-              <tr>
-                <th scope="row">Updates &amp; cleanliness</th>
-                <td data-label="Windows Desktop">Automatic in-app updates · Zero ads or pop-ups</td>
-                <td data-label="Android App">Automatic in-app updates · Zero ads or pop-ups</td>
-              </tr>
-              <tr>
-                <th scope="row">First-run setup</th>
-                <td data-label="Windows Desktop">SmartScreen / Windows 11 Smart App Control step</td>
-                <td data-label="Android App">Allow "Install unknown apps" for browser</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         7. DEDICATED RELEASE & DOWNLOAD HUB
-         =================================================================== -->
-    <section id="download" class="section section--bordered">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <h2 class="section-title" data-i18n="download.title">Get El_Coder Downloader.</h2>
-          <p class="section-lead" data-i18n="download.subtitle">
-            Choose your platform to download the latest official build.
-          </p>
-        </div>
-
-        <div class="release-grid">
-          <!-- Windows Desktop Release Block -->
-          <article class="release-block" data-release-platform="windows">
-            <div class="release-top">
-              <div class="release-platform-id">
-                <span class="release-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="12" rx="1.5" />
-                    <line x1="8" y1="20" x2="16" y2="20" />
-                    <line x1="12" y1="16" x2="12" y2="20" />
-                  </svg>
-                </span>
-                <div>
-                  <h3 class="release-title" data-i18n="download.windowsTitle">Windows Desktop</h3>
-                  <p class="release-sub" data-i18n="download.windowsSub">Windows 10 / 11 (64-bit)</p>
-                </div>
-              </div>
-
-              <div class="release-badges">
-                <span id="win-recommended-badge" class="detected-tag" data-i18n="download.recommendedBadge" hidden>Detected OS</span>
-                <span class="version-pill" data-slot="win-version" data-preserve-dot="true" dir="ltr">
+        <div class="platform-grid">
+          <!-- Windows Desktop Card -->
+          <article class="platform-card" data-release-platform="windows">
+            <div class="platform-card-top">
+              <span class="platform-os-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </span>
+              <div class="platform-top-meta">
+                <span id="win-recommended-badge" class="detected-tag" data-i18n="downloads.detected" hidden>Detected OS</span>
+                <span class="version-pill" data-slot="win-version" data-preserve-dot="true">
                   <span class="status-dot" aria-hidden="true"></span>
                   <span class="slot-value">v1.3</span>
                 </span>
+                <span class="mono-label" data-i18n="downloads.winTag">01  /  DESKTOP</span>
               </div>
             </div>
 
-            <div class="release-meta-row">
-              <span class="mono" data-slot="win-size" dir="ltr">48.2 MB</span>
-              <span aria-hidden="true">&middot;</span>
-              <span data-slot="win-date">Dec 2026</span>
-              <span aria-hidden="true">&middot;</span>
-              <span data-i18n="download.windowsType">64-bit Installer</span>
-            </div>
-
-            <div class="release-actions">
-              <a href="#download" class="btn btn--primary btn--full" data-slot="win-url" data-download-action="windows">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span data-i18n="download.windowsCta">Download .exe</span>
-              </a>
-
-              <div class="release-secondary-row">
-                <button type="button" class="text-link text-link--underlined" data-open-changelog="windows" data-i18n="download.releaseNotes">
-                  View release notes
-                </button>
-              </div>
-
-              <div class="smart-app-notice">
-                <span data-i18n="download.windowsSmartAppNote">
-                  Windows 11 Note: Turn off Smart App Control in Windows Security for the app to run.
-                </span>
-                <a href="#faq-item-2" id="smart-app-faq-jump" class="smart-app-link">
-                  <span data-i18n="download.windowsSmartAppLink">How to disable</span>
-                  <span aria-hidden="true">&darr;</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Android Mobile Release Block -->
-          <article class="release-block" data-release-platform="android">
-            <div class="release-top">
-              <div class="release-platform-id">
-                <span class="release-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-                    <line x1="10" y1="18" x2="14" y2="18" />
-                  </svg>
-                </span>
-                <div>
-                  <h3 class="release-title" data-i18n="download.androidTitle">Android App</h3>
-                  <p class="release-sub" data-i18n="download.androidSub">Android 8.0+ (APK)</p>
+            <div class="platform-card-mid">
+              <div class="platform-info">
+                <h3 class="platform-name" data-i18n="downloads.winTitle">Windows Desktop</h3>
+                <p class="platform-desc" data-i18n="downloads.winDesc">Download, queue and convert on desktop.</p>
+                <div class="platform-specs">
+                  <span class="mono-val" data-slot="win-size">48.2 MB</span>
+                  <span aria-hidden="true">·</span>
+                  <span data-slot="win-date">Dec 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span data-i18n="downloads.winReq">Windows 10/11 (64-bit)</span>
                 </div>
               </div>
 
-              <div class="release-badges">
-                <span id="android-recommended-badge" class="detected-tag" data-i18n="download.recommendedBadge" hidden>Detected OS</span>
-                <span class="version-pill" data-slot="android-version" data-preserve-dot="true" dir="ltr">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span class="slot-value">v1.0</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="release-meta-row">
-              <span class="mono" data-slot="android-size" dir="ltr">28.4 MB</span>
-              <span aria-hidden="true">&middot;</span>
-              <span data-slot="android-date">Dec 2026</span>
-              <span aria-hidden="true">&middot;</span>
-              <span data-i18n="download.androidType">Universal APK</span>
-            </div>
-
-            <div class="release-actions">
-              <a href="#download" class="btn btn--primary btn--full" data-slot="android-url" data-download-action="android">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <a href="#download" class="btn btn-primary btn-compact" data-slot="win-url" data-download-action="windows">
+                <span data-i18n="downloads.winCta">Get for Windows</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span data-i18n="download.androidCta">Download .apk</span>
               </a>
+            </div>
 
-              <div class="release-secondary-row">
-                <button type="button" class="text-link text-link--underlined" data-open-changelog="android" data-i18n="download.releaseNotes">
-                  View release notes
-                </button>
+            <div class="platform-card-foot">
+              <div class="smart-app-note">
+                <span data-i18n="downloads.winSmartAppNote">Windows 11: turn off Smart App Control in Windows Security to run.</span>
+                <a href="#faq-item-2" id="smart-app-faq-jump" class="smart-app-link" data-i18n="downloads.winSmartAppLink">How to disable ↓</a>
               </div>
+              <button type="button" class="notes-link" data-open-changelog="windows" data-i18n="downloads.releaseNotes">Release notes</button>
+            </div>
+          </article>
+
+          <!-- Android Card -->
+          <article class="platform-card" data-release-platform="android">
+            <div class="platform-card-top">
+              <span class="platform-os-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </span>
+              <div class="platform-top-meta">
+                <span id="android-recommended-badge" class="detected-tag" data-i18n="downloads.detected" hidden>Detected OS</span>
+                <span class="version-pill" data-slot="android-version" data-preserve-dot="true">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="slot-value">v1.0</span>
+                </span>
+                <span class="mono-label" data-i18n="downloads.andTag">02  /  MOBILE</span>
+              </div>
+            </div>
+
+            <div class="platform-card-mid">
+              <div class="platform-info">
+                <h3 class="platform-name" data-i18n="downloads.andTitle">Android</h3>
+                <p class="platform-desc" data-i18n="downloads.andDesc">Download and convert on your phone.</p>
+                <div class="platform-specs">
+                  <span class="mono-val" data-slot="android-size">28.4 MB</span>
+                  <span aria-hidden="true">·</span>
+                  <span data-slot="android-date">Dec 2026</span>
+                  <span aria-hidden="true">·</span>
+                  <span data-i18n="downloads.andReq">Android 8.0+ (APK)</span>
+                </div>
+              </div>
+
+              <a href="#download" class="btn btn-secondary btn-compact" data-slot="android-url" data-download-action="android">
+                <span data-i18n="downloads.andCta">Get for Android</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="platform-card-foot">
+              <button type="button" class="notes-link" data-open-changelog="android" data-i18n="downloads.releaseNotes">Release notes</button>
             </div>
           </article>
         </div>
 
-        <!-- Safe Retry Bar (Only shown if direct release binary link cannot be resolved) -->
-        <div id="release-retry-bar" class="release-retry-bar" hidden>
-          <span data-i18n="download.retryText">Direct download link is temporarily unavailable.</span>
+        <!-- Safe Inline Retry Bar -->
+        <div id="release-retry-bar" class="release-retry-bar" role="status" aria-live="polite" hidden>
+          <span data-i18n="downloads.retryText">Direct download link is temporarily unavailable.</span>
           <div class="release-retry-actions">
-            <button type="button" id="release-retry-btn" class="btn btn--secondary btn--compact" data-i18n="download.retryBtn">
-              Check again
-            </button>
-            <a href="support.html" class="text-link text-link--underlined" data-i18n="download.retrySupport">
-              Contact Support
-            </a>
+            <button type="button" id="release-retry-btn" class="btn btn-primary btn-compact" data-i18n="downloads.retryBtn">Check again</button>
+            <a href="support.html" class="notes-link" data-i18n="downloads.retrySupport">Contact Support</a>
           </div>
         </div>
 
-        <!-- Official Source Authenticity Band -->
-        <div class="authenticity-band">
-          <span class="authenticity-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Sleek 1-Line Official Source Authenticity Strip -->
+        <div class="official-strip">
+          <span class="official-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <polyline points="9 12 11 14 15 10" />
             </svg>
           </span>
-          <div class="authenticity-body">
-            <h3 class="authenticity-title" data-i18n="download.authTitle">Official Source Only</h3>
-            <p id="official-source-text" class="authenticity-text">
-              The genuine app is available <mark class="key-highlight">exclusively on this official website</mark> and nowhere else. Avoid third-party copies to keep your device safe.
-            </p>
-          </div>
-        </div>
-
-        <div class="download-foot-row">
-          <p data-i18n="download.footerNote">
-            Download links stay automatically updated to the latest official build.
+          <p id="official-source-text" class="official-text">
+            Official Source Only — available <mark class="key-highlight">exclusively on this official website</mark>. Links stay automatically updated to the latest official build.
           </p>
-          <a href="support.html" class="text-link text-link--underlined">
-            <span data-i18n="download.supportLink">Need setup help? Open Support</span>
-            <span class="dir-arrow mono" aria-hidden="true">&rarr;</span>
-          </a>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         8. TWO-COLUMN EDITORIAL FAQ (ALL 8 ITEMS PRESERVED)
+         8. CLEAN ENDING (PART 1): UNCLUTTERED FAQ ACCORDION
          =================================================================== -->
-    <section id="faq" class="section section--bordered">
-      <div class="wrap faq-layout">
-        <div class="faq-sticky">
-          <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
-          <p class="section-lead" data-i18n="faq.subtitle">
-            Quick answers on safety, installation, privacy, and updates.
-          </p>
+    <section id="faq" class="faq-section">
+      <div class="wrap">
+        <div class="section-rule" aria-hidden="true"></div>
 
-          <div class="faq-help-box">
-            <span data-i18n="faq.helpPrompt">Need direct assistance?</span>
-            <a href="support.html" class="text-link text-link--underlined">
-              <span data-i18n="faq.helpLink">Visit Support Hub</span>
-              <span class="dir-arrow mono" aria-hidden="true">&rarr;</span>
-            </a>
+        <div class="faq-grid">
+          <div class="faq-intro">
+            <span class="mono-label" data-i18n="faq.kicker">05  /  FAQ</span>
+            <h2 class="spread-title" data-i18n="faq.title">Questions.</h2>
+            <p class="spread-desc" data-i18n="faq.subtitle">
+              Quick answers on safety, installation, privacy, and updates.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <div id="faq-item-1" class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">01</span>
+                  <span class="faq-question-text">Is the app safe? Why might Windows SmartScreen appear?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-1" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
+
+            <div id="faq-item-2" class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">02</span>
+                  <span class="faq-question-text">Why might Windows 11 block the app? How do I disable Smart App Control?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-2" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
+
+            <div id="faq-item-3" class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">03</span>
+                  <span class="faq-question-text">How do I install the Android APK?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-3" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
+
+            <div id="faq-item-4" class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">04</span>
+                  <span class="faq-question-text">Does the Format Converter work offline?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-4" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
+
+            <div id="faq-item-5" class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">05</span>
+                  <span class="faq-question-text">How do I always get the latest version?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-5" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
+
+            <div id="faq-item-6" class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-6">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">06</span>
+                  <span class="faq-question-text">Where are downloaded files and history stored?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-6" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
+
+            <div id="faq-item-7" class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-7">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">07</span>
+                  <span class="faq-question-text">Does the app contain ads?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-7" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
+
+            <div id="faq-item-8" class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-8">
+                <span class="faq-q-wrap">
+                  <span class="faq-num mono-label" aria-hidden="true">08</span>
+                  <span class="faq-question-text">What if a link fails to download?</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </span>
+              </button>
+              <div id="faq-panel-8" class="faq-panel">
+                <div class="faq-panel-inner"><p class="faq-answer-text"></p></div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="faq-list">
-          <div id="faq-item-1" class="faq-item is-open">
-            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1">
-              <span class="faq-question-text">Is the app safe? Why might Windows SmartScreen appear?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-1" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  The app is <mark class="key-highlight">completely clean with zero ads or malware</mark>, and you can scan the installer on VirusTotal before running it. SmartScreen appears only because independent apps lack a paid enterprise certificate; click <mark class="key-highlight">"More info" then "Run anyway"</mark>.
-                </p>
-              </div>
-            </div>
-          </div>
+    <!-- ===================================================================
+         9. CLEAN ENDING (PART 2): CONTACT & SUPPORT STRIP
+         =================================================================== -->
+    <section class="support-band" aria-label="Contact and Support">
+      <div class="wrap support-band-inner">
+        <div class="support-band-copy">
+          <span class="mono-label" data-i18n="supportBand.kicker">06  /  CONTACT &amp; SUPPORT</span>
+          <h2 class="support-band-title" data-i18n="supportBand.title">Need help?</h2>
+          <p class="support-band-desc" data-i18n="supportBand.desc">
+            Direct official support via Telegram or Gmail.
+          </p>
+        </div>
 
-          <div id="faq-item-2" class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
-              <span class="faq-question-text">Why might Windows 11 block the app? How do I disable Smart App Control?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-2" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  Some Windows 11 PCs block independent apps by default. To run the app, <mark class="key-highlight">turn off Smart App Control</mark> via: <mark class="key-highlight">Settings → Privacy &amp; security → Windows Security → App &amp; browser control → Smart App Control settings → Off</mark>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="faq-item-3" class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
-              <span class="faq-question-text">How do I install the Android APK?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-3" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  Download the <code>.apk</code> file, open it from Downloads, and allow "Install unknown apps" for your browser when prompted. Works on Android 8.0+ and <mark class="key-highlight">requires no root</mark>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="faq-item-4" class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
-              <span class="faq-question-text">Does the Format Converter work offline?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-4" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  Yes. Conversion runs 100% locally on your device <mark class="key-highlight">without uploading your files to any external server</mark>, supporting 11 video and audio formats.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="faq-item-5" class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5">
-              <span class="faq-question-text">How do I ensure I always get the latest version?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-5" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  <mark class="key-highlight">Updates arrive inside the app automatically</mark> whenever a new version ships, and <mark class="key-highlight">download links on this website update automatically</mark> to the latest official build.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="faq-item-6" class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-6">
-              <span class="faq-question-text">Where are my downloaded files and history stored?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-6" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  Your files and history stay locally on your device, with options to <mark class="key-highlight">export history to Excel (.xlsx) or delete it permanently anytime</mark>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="faq-item-7" class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-7">
-              <span class="faq-question-text">Does the app contain ads?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-7" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  No. The experience is <mark class="key-highlight">completely free of ads and pop-ups</mark>, showing exact resolutions and file sizes before you download.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="faq-item-8" class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-8">
-              <span class="faq-question-text">What if a link fails to download?</span>
-              <span class="faq-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
-              </span>
-            </button>
-            <div id="faq-panel-8" class="faq-panel">
-              <div class="faq-panel-inner">
-                <p class="faq-answer-text">
-                  We update the engine regularly for platform changes. Make sure you are on the latest version or reach out via the <a href="support.html" class="faq-inline-link"><mark class="key-highlight">Contact &amp; Support page</mark></a>.
-                </p>
-              </div>
-            </div>
-          </div>
+        <div class="support-band-actions">
+          <a id="home-telegram-link" href="https://t.me/Drmino02" target="_blank" rel="noopener noreferrer" class="quick-contact-link">@Drmino02</a>
+          <a id="home-email-link" href="mailto:elcoder.support@gmail.com" class="quick-contact-link">elcoder.support@gmail.com</a>
+          <a href="support.html" class="btn btn-secondary">
+            <span data-i18n="supportBand.cta">Contact &amp; Support</span>
+            <span class="dir-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =====================================================================
-       9. CLEAN ARCHITECTURAL FOOTER
-       ===================================================================== -->
+  <!-- MINIMAL SINGLE-ROW FOOTER (EXACT FIGMA 2:10) -->
   <footer class="site-footer">
-    <div class="wrap" data-lang-animate>
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <a href="#" class="brand" aria-label="El_Coder Downloader Home">
-            <span class="brand-icon-wrap brand-icon-wrap--sm">
-              <img
-                src="assets/app.ico"
-                alt="El_Coder icon"
-                class="brand-icon-img"
-                data-brand-icon
-                width="26"
-                height="26"
-              />
-              <span class="brand-icon-fallback" hidden>EL_C</span>
-            </span>
-            <span class="brand-lockup">
-              <span class="brand-wordmark" dir="ltr">EL<span class="underscore">_</span>CODER</span>
-              <span class="brand-tag" data-i18n="nav.tag">Downloader</span>
-            </span>
-          </a>
-          <p class="footer-summary" data-i18n="footer.summary">
-            Native media downloading and offline 11-format conversion for Windows and Android.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="footer-col-title" data-i18n="footer.colProduct">Product</h3>
-          <ul class="footer-nav-list">
-            <li><a href="#interface" class="footer-link" data-i18n="nav.interface">Interface</a></li>
-            <li><a href="#features" class="footer-link" data-i18n="nav.features">Features</a></li>
-            <li><a href="#compare" class="footer-link" data-i18n="nav.compare">Compare</a></li>
-            <li><a href="#download" class="footer-link" data-i18n="nav.download">Download</a></li>
-            <li>
-              <button type="button" class="footer-link" data-open-changelog="auto" data-i18n="footer.releaseNotes">
-                Release Notes
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-col-title" data-i18n="footer.colSupport">Support &amp; Channels</h3>
-          <ul class="footer-nav-list">
-            <li><a href="support.html" class="footer-link" data-i18n="footer.support">Contact / Support</a></li>
-            <li><a href="#faq" class="footer-link" data-i18n="nav.faq">FAQ</a></li>
-            <li>
-              <a
-                id="footer-telegram-link"
-                href="https://t.me/Drmino02"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-link"
-              >
-                <span data-i18n="footer.telegram">Telegram</span>
-                (<span id="footer-telegram-handle" class="mono" dir="ltr">@Drmino02</span>)
-              </a>
-            </li>
-            <li>
-              <a
-                id="footer-email-link"
-                href="mailto:elcoder.support@gmail.com"
-                class="footer-link mono"
-                dir="ltr"
-              >
-                elcoder.support@gmail.com
-              </a>
-            </li>
-          </ul>
-        </div>
+    <div class="wrap footer-inner" data-lang-animate>
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--sm">
+          <img src="assets/app.ico" alt="El_Coder icon" data-brand-icon width="22" height="22" />
+          <span class="brand-mark-fallback" hidden>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
+            </svg>
+          </span>
+        </span>
+        <span class="footer-brand-name">El_Coder Downloader</span>
+        <span class="footer-copy" data-i18n="footer.copy">© 2026</span>
       </div>
 
-      <div class="footer-bottom">
-        <span dir="ltr" data-i18n="footer.copyright">© 2026 El_Coder Downloader</span>
-        <a href="support.html" class="footer-link" data-i18n="footer.support">Contact / Support</a>
+      <span class="mono-label footer-tagline" data-i18n="footer.tagline">NATIVE MEDIA DOWNLOADER  /  LOCAL FORMAT CONVERTER</span>
+
+      <div class="footer-end">
+        <a href="support.html" class="footer-link" data-i18n="footer.support">Support</a>
+        <button type="button" class="lang-toggle-btn footer-lang-btn" aria-label="Switch language">
+          <span class="lang-opt-en is-current">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt-ar">العربية</span>
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       WHAT'S NEW (RELEASE NOTES) MODAL
-       ===================================================================== -->
+  <!-- WHAT'S NEW (CHANGELOG) MODAL -->
   <div id="changelog-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title" hidden>
     <div class="modal-backdrop" data-close-modal="changelog-modal"></div>
     <div class="changelog-dialog">
       <div class="changelog-header">
-        <h2 id="changelog-modal-title" class="changelog-title" data-i18n="changelog.title">What's New</h2>
+        <div>
+          <span class="mono-label" data-i18n="changelog.kicker">RELEASE NOTES</span>
+          <h2 id="changelog-modal-title" class="changelog-title" data-i18n="changelog.title">What's New</h2>
+        </div>
         <button
           type="button"
           class="modal-close-btn"
@@ -1259,7 +901,7 @@
           data-i18n-aria="changelog.close"
           aria-label="Close release notes"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="6" y1="6" x2="18" y2="18" />
             <line x1="18" y1="6" x2="6" y2="18" />
           </svg>
@@ -1267,28 +909,25 @@
       </div>
 
       <div class="changelog-meta-row">
-        <div class="segmented-control" role="tablist">
-          <button type="button" class="segmented-btn changelog-tab-btn is-active" data-changelog-platform="windows" role="tab" aria-selected="true" data-i18n="changelog.tabWindows">Windows</button>
-          <button type="button" class="segmented-btn changelog-tab-btn" data-changelog-platform="android" role="tab" aria-selected="false" data-i18n="changelog.tabAndroid">Android</button>
+        <div class="changelog-tabs" role="tablist">
+          <button type="button" class="changelog-tab-btn is-active" data-changelog-platform="windows" role="tab" aria-selected="true" data-i18n="changelog.tabWindows">Windows</button>
+          <button type="button" class="changelog-tab-btn" data-changelog-platform="android" role="tab" aria-selected="false" data-i18n="changelog.tabAndroid">Android</button>
         </div>
 
         <div class="changelog-version-meta">
-          <span class="version-pill" dir="ltr">
+          <span class="version-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span id="changelog-version">v1.3</span>
+            <span id="changelog-version" class="mono">v1.3</span>
           </span>
-          <span id="changelog-date">Dec 2026</span>
+          <span id="changelog-date" class="changelog-date">Dec 2026</span>
         </div>
       </div>
 
       <div id="changelog-body" class="changelog-body"></div>
 
       <div class="changelog-footer">
-        <span id="changelog-source" data-i18n="changelog.sourceOfficial">Official Release Notes</span>
-        <a href="support.html" class="text-link">
-          <span data-i18n="changelog.needHelp">Contact / Support</span>
-          <span class="dir-arrow mono" aria-hidden="true">&rarr;</span>
-        </a>
+        <span id="changelog-source" class="changelog-source" data-i18n="changelog.sourceOfficial">Official Release Notes</span>
+        <a href="support.html" class="notes-link" data-i18n="changelog.needHelp">Contact &amp; Support</a>
       </div>
     </div>
   </div>

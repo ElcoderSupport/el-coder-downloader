@@ -1,6 +1,6 @@
 /**
- * El_Coder Downloader — Documentation Support Hub Controller
- * Shares theme, language, and site-config.json seamlessly with index.html.
+ * El_Coder Downloader — Minimal Support Page Controller
+ * Syncs Dark/Light theme, EN/AR RTL/LTR language, site-config.json channels, and copy feedback.
  */
 (function () {
   "use strict";
@@ -10,7 +10,7 @@
   const state = {
     siteConfig: Object.assign({}, window.EL_CODER_DEFAULT_SITE_CONFIG || {}),
     lang: "en",
-    theme: "light",
+    theme: "dark",
     isLangTransitioning: false,
   };
 
@@ -22,73 +22,60 @@
   }
 
   function getText(obj, path) {
-    return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return path
+      .split(".")
+      .reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
   }
 
   function detectInitialLanguage() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      const qLang = (params.get("lang") || "").toLowerCase();
+      const qLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
       if (qLang === "ar" || qLang === "en") return qLang;
       const saved = localStorage.getItem("el_coder_lang");
       if (saved === "ar" || saved === "en") return saved;
-    } catch (_) {
-      // ignore
-    }
-    const browserLangs =
+    } catch (_) {}
+
+    const langs =
       Array.isArray(navigator.languages) && navigator.languages.length
         ? navigator.languages
         : [navigator.language || ""];
-    return browserLangs.some((l) => typeof l === "string" && l.toLowerCase().startsWith("ar"))
+    return langs.some((l) => typeof l === "string" && l.toLowerCase().startsWith("ar"))
       ? "ar"
       : "en";
   }
 
   function detectInitialTheme() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      const qTheme = (params.get("theme") || "").toLowerCase();
+      const qTheme = (new URLSearchParams(window.location.search).get("theme") || "").toLowerCase();
       if (qTheme === "dark" || qTheme === "light") return qTheme;
       const saved = localStorage.getItem("el_coder_theme");
       if (saved === "dark" || saved === "light") return saved;
-    } catch (_) {
-      // ignore
-    }
+    } catch (_) {}
     const attr = document.documentElement.getAttribute("data-theme");
-    return attr === "dark" ? "dark" : "light";
+    return attr === "light" ? "light" : "dark";
   }
 
   let themeTimer = null;
 
   function applyTheme(theme, animate, persist) {
-    const normalized = theme === "dark" ? "dark" : "light";
+    const normalized = theme === "light" ? "light" : "dark";
     state.theme = normalized;
     const htmlEl = document.documentElement;
 
     if (animate && !prefersReducedMotion()) {
       htmlEl.classList.add("theme-transitioning");
       window.clearTimeout(themeTimer);
-      themeTimer = window.setTimeout(() => htmlEl.classList.remove("theme-transitioning"), 220);
+      themeTimer = window.setTimeout(() => htmlEl.classList.remove("theme-transitioning"), 240);
     }
 
     htmlEl.setAttribute("data-theme", normalized);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", normalized === "dark" ? "#0A0A0C" : "#F9F9FA");
+    if (metaTheme) metaTheme.setAttribute("content", normalized === "dark" ? "#0A0A0C" : "#FAFAFA");
 
     if (persist) {
       try {
         localStorage.setItem("el_coder_theme", normalized);
-      } catch (_) {
-        // ignore
-      }
+      } catch (_) {}
     }
     updateThemeToggleA11y();
   }
@@ -100,28 +87,6 @@
     const isLight = state.theme === "light";
     btn.setAttribute("aria-pressed", String(isLight));
     btn.setAttribute("aria-label", isLight ? dict.nav.themeToDark : dict.nav.themeToLight);
-  }
-
-  function renderSupportDocLists() {
-    const dict = I18N[state.lang] || I18N.en;
-    const sup = dict.support || {};
-
-    const androidStepsEl = document.getElementById("android-setup-steps");
-    if (androidStepsEl && Array.isArray(sup.androidSteps)) {
-      androidStepsEl.innerHTML = sup.androidSteps
-        .map(
-          (step, i) =>
-            `<li><span class="doc-step-index" dir="ltr">${String(i + 1).padStart(2, "0")}</span><span>${escapeHtml(step)}</span></li>`
-        )
-        .join("");
-    }
-
-    const authPointsEl = document.getElementById("support-auth-points");
-    if (authPointsEl && Array.isArray(sup.authPoints)) {
-      authPointsEl.innerHTML = sup.authPoints
-        .map((pt) => `<li>${escapeHtml(pt)}</li>`)
-        .join("");
-    }
   }
 
   function applyLanguageImmediate(lang, persist) {
@@ -136,9 +101,7 @@
     if (persist) {
       try {
         localStorage.setItem("el_coder_lang", normalized);
-      } catch (_) {
-        // ignore
-      }
+      } catch (_) {}
     }
 
     document.title = dict.meta.supportTitle || dict.meta.title;
@@ -152,11 +115,6 @@
       if (typeof val === "string") el.textContent = val;
     });
 
-    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-      const val = getText(dict, el.dataset.i18nAria);
-      if (typeof val === "string") el.setAttribute("aria-label", val);
-    });
-
     document.querySelectorAll(".lang-toggle-btn").forEach((btn) => {
       btn.setAttribute("aria-label", dict.nav.langSwitchAria);
       const arSpan = btn.querySelector(".lang-opt-ar");
@@ -167,7 +125,6 @@
       }
     });
 
-    renderSupportDocLists();
     updateThemeToggleA11y();
   }
 
@@ -177,23 +134,19 @@
       applyLanguageImmediate(nextLang, true);
       return;
     }
-
     state.isLangTransitioning = true;
     const htmlEl = document.documentElement;
     htmlEl.classList.add("is-lang-switching");
-
     window.setTimeout(() => {
       applyLanguageImmediate(nextLang, true);
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          htmlEl.classList.remove("is-lang-switching");
-          state.isLangTransitioning = false;
-        });
+        htmlEl.classList.remove("is-lang-switching");
+        state.isLangTransitioning = false;
       });
     }, 110);
   }
 
-  function renderSiteContactDetails() {
+  function renderContactDetails() {
     const cfg = state.siteConfig;
     const tgHandle = cfg.telegramHandle || "@Drmino02";
     const tgUrl = cfg.telegramUrl || "https://t.me/Drmino02";
@@ -203,20 +156,11 @@
     const tgLinkEl = document.getElementById("support-telegram-link");
     const emailEl = document.getElementById("support-gmail-address");
     const emailLinkEl = document.getElementById("support-gmail-link");
-    const footerTgLink = document.getElementById("footer-telegram-link");
-    const footerTgHandle = document.getElementById("footer-telegram-handle");
-    const footerEmail = document.getElementById("footer-email-link");
 
     if (tgHandleEl) tgHandleEl.textContent = tgHandle;
     if (tgLinkEl) tgLinkEl.href = tgUrl;
     if (emailEl) emailEl.textContent = email;
     if (emailLinkEl) emailLinkEl.href = `mailto:${email}`;
-    if (footerTgLink) footerTgLink.href = tgUrl;
-    if (footerTgHandle) footerTgHandle.textContent = tgHandle;
-    if (footerEmail) {
-      footerEmail.href = `mailto:${email}`;
-      footerEmail.textContent = email;
-    }
   }
 
   let toastTimer = null;
@@ -228,9 +172,7 @@
     toastText.textContent = message;
     toast.classList.add("is-visible");
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 2600);
+    toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
   }
 
   async function copyText(text) {
@@ -238,9 +180,7 @@
       try {
         await navigator.clipboard.writeText(text);
         return true;
-      } catch (_) {
-        // fall through
-      }
+      } catch (_) {}
     }
     try {
       const ta = document.createElement("textarea");
@@ -258,40 +198,12 @@
     }
   }
 
-  function initTocScrollSpy() {
-    const sections = Array.from(document.querySelectorAll(".doc-section[id]"));
-    const tocLinks = Array.from(document.querySelectorAll(".support-toc .toc-link[data-toc-target]"));
-    if (!sections.length || !tocLinks.length || typeof window.IntersectionObserver !== "function") {
-      return;
-    }
-
-    const setActive = (id) => {
-      tocLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.dataset.tocTarget === id);
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-90px 0px -65% 0px", threshold: 0 }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-  }
-
   function bindBrandIconFallbacks() {
     document.querySelectorAll("img[data-brand-icon]").forEach((img) => {
       const showFallback = () => {
         img.hidden = true;
         const sib = img.nextElementSibling;
-        if (sib && sib.classList.contains("brand-icon-fallback")) sib.hidden = false;
+        if (sib && sib.classList.contains("brand-mark-fallback")) sib.hidden = false;
       };
       img.addEventListener("error", showFallback);
       if (img.complete && img.naturalWidth === 0) showFallback();
@@ -300,9 +212,7 @@
 
   function bindInteractions() {
     document.querySelectorAll(".lang-toggle-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        switchLanguageAnimated(state.lang === "en" ? "ar" : "en");
-      });
+      btn.addEventListener("click", () => switchLanguageAnimated(state.lang === "en" ? "ar" : "en"));
     });
 
     const themeBtn = document.getElementById("theme-toggle-btn");
@@ -331,44 +241,6 @@
         showToast(`${dict.support.copiedEmail} ${email}`);
       });
     }
-
-    const copyTemplateBtn = document.getElementById("copy-template-btn");
-    if (copyTemplateBtn) {
-      copyTemplateBtn.addEventListener("click", async () => {
-        const dict = I18N[state.lang] || I18N.en;
-        const tpl =
-          (dict.support && dict.support.templateText) ||
-          "OS (Windows / Android):\nApp Version:\nIssue Summary:";
-        await copyText(tpl);
-        showToast((dict.support && dict.support.copiedTemplate) || "Copied template");
-      });
-    }
-
-    // Close mobile TOC after clicking an anchor
-    const mobileToc = document.getElementById("support-toc-mobile");
-    if (mobileToc) {
-      mobileToc.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          mobileToc.removeAttribute("open");
-        });
-      });
-    }
-
-    // Mobile Nav Drawer
-    const menuBtn = document.getElementById("mobile-menu-btn");
-    const mobileNav = document.getElementById("mobile-nav-drawer");
-    if (menuBtn && mobileNav) {
-      const setOpen = (open) => {
-        menuBtn.setAttribute("aria-expanded", String(open));
-        mobileNav.hidden = !open;
-        menuBtn.classList.toggle("is-open", open);
-      };
-      menuBtn.addEventListener("click", () => setOpen(menuBtn.getAttribute("aria-expanded") !== "true"));
-      mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setOpen(false);
-      });
-    }
   }
 
   async function init() {
@@ -376,12 +248,11 @@
     bindBrandIconFallbacks();
     bindInteractions();
     applyLanguageImmediate(detectInitialLanguage(), false);
-    renderSiteContactDetails();
-    initTocScrollSpy();
+    renderContactDetails();
 
     if (typeof window.loadElCoderSiteConfig === "function") {
       state.siteConfig = await window.loadElCoderSiteConfig();
-      renderSiteContactDetails();
+      renderContactDetails();
     }
   }
 
